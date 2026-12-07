@@ -14,7 +14,6 @@ Aplikacja składa się z trzech obrazów Docker i bazy PostgreSQL 16. Rekomendow
 cp .env.example .env            # uzupełnij sekrety (patrz niżej)
 export POSTGRES_PASSWORD=…      # silne hasło
 docker compose -f docker-compose.prod.yml up -d --build
-docker compose -f docker-compose.prod.yml exec api node apps/api/dist/main.js --help >/dev/null # (opcjonalnie) sprawdzenie obrazu
 ```
 
 Przed `web` postaw reverse proxy z TLS (Caddy / Traefik w Coolify). Publicznie wystawiasz **tylko** `web` (4000) i — jeśli redakcja ma pracować zdalnie — `cms` (1337, najlepiej pod osobną subdomeną). API jest dostępne wyłącznie przez proxy `web` (`/api`), dzięki czemu ciasteczka sesji są first-party i nie potrzeba CORS.
