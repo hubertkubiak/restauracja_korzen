@@ -1,0 +1,17 @@
+packages:
+  - apps/web
+  - apps/api
+  - apps/web-e2e
+  - libs/**
+  - '!libs/**/node_modules/**'
+# apps/cms (Strapi) is intentionally NOT part of the workspace — see docs/decisions.md (ADR-003)
+
+allowBuilds:
+  esbuild: true
+  nx: true
+  '@prisma/engines': true
+  prisma: true
+  argon2: true
+  '@parcel/watcher': true
+  lmdb: true
+  msgpackr-extract: true

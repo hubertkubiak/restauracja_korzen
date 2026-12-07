@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM"],
+    "strict": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noPropertyAccessFromIndexSignature": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "baseUrl": ".",
+    "paths": {
+      "@korzen/contracts": ["libs/shared/contracts/src/index.ts"],
+      "@korzen/money": ["libs/shared/money/src/index.ts"],
+      "@korzen/time": ["libs/shared/time/src/index.ts"],
+      "@korzen/pricing": ["libs/domain/pricing/src/index.ts"],
+      "@korzen/vouchers": ["libs/domain/vouchers/src/index.ts"],
+      "@korzen/orders": ["libs/domain/orders/src/index.ts"],
+      "@korzen/ui": ["libs/web/ui/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "dist", "tmp"]
+}

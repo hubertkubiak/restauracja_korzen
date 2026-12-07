@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+.nx
+.angular
+generated
+pnpm-lock.yaml
+apps/cms
+spec.md
