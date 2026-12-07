@@ -54,7 +54,7 @@ export const pl = {
     heroLine1: 'Rośliny',
     heroLine2: 'w roli głównej.',
     heroLead:
-      'Sezonowe warzywa, fermentacje z naszej piwnicy, chleb na zakwasie z własnej piekarni i naturalne wina. Gotujemy tak, żeby nikt nie pytał o mięso.',
+      'Sezonowe warzywa, fermentacje z naszej piwnicy, chleb na zakwasie z własnej piekarni i naturalne wina. Karta zmienia się razem z porami roku, a najlepsze rzeczy powstają u nas w słoikach.',
     address: 'ul. Przykładowa 12 · 02-512 Warszawa',
     marquee: [
       'Fermentacje',
@@ -65,7 +65,7 @@ export const pl = {
       'Lokalni dostawcy',
     ],
     todayTitle: 'Dziś w Korzeniu',
-    storyTitle: 'Kuchnia, która nie musi niczego udowadniać',
+    storyTitle: 'Zaczęło się od zakwasu i słoików',
     storyText:
       'Zaczęliśmy od piekarni w piwnicy i słoików z kiszonkami na każdym parapecie. Dziś gotujemy z tym, co akurat rośnie pod Warszawą — i robimy to z pełnym przekonaniem.',
     storyMore: 'Poznaj nas',

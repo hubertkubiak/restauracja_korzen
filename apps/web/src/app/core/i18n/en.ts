@@ -55,7 +55,7 @@ export const en: Dict = {
     heroLine1: 'Plants',
     heroLine2: 'take centre stage.',
     heroLead:
-      'Seasonal vegetables, ferments from our cellar, sourdough from our own bakery and natural wines. Cooked so well that nobody asks about meat.',
+      'Seasonal vegetables, ferments from our cellar, sourdough from our own bakery and natural wines. The menu changes with the seasons, and the best things happen in our jars.',
     address: 'ul. Przykładowa 12 · 02-512 Warsaw',
     marquee: [
       'Ferments',
@@ -66,7 +66,7 @@ export const en: Dict = {
       'Local growers',
     ],
     todayTitle: 'Today at Korzeń',
-    storyTitle: 'A kitchen with nothing to prove',
+    storyTitle: 'It started with sourdough and jars',
     storyText:
       'We started with a basement bakery and jars of ferments on every windowsill. Today we cook with whatever grows around Warsaw right now — with full conviction.',
     storyMore: 'Meet us',

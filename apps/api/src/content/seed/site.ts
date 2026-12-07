@@ -209,8 +209,8 @@ export const PAGES: Page[] = [
       text(
         'Jedzenie, które smakuje',
         'Food that tastes great',
-        'Korzeń zaczął się od piekarni w piwnicy i słoików z kiszonkami na każdym parapecie. Dziś to 40 miejsc na Mokotowie, kuchnia, która zmienia kartę razem z porami roku, i zespół, który wierzy, że roślinne jedzenie nie musi niczego udowadniać — ma po prostu smakować.\n\nPieczemy chleb na zakwasie codziennie rano, fermentujemy warzywa przez cały rok, a kombuchę robimy w piwnicy obok. Wina wybieramy od małych winiarzy, którzy pracują bez chemii.',
-        'Korzeń started as a basement bakery and jars of ferments on every windowsill. Today it is 40 seats in Mokotów, a kitchen that changes its menu with the seasons and a team that believes plant-based food has nothing to prove — it just has to taste good.\n\nWe bake sourdough every morning, ferment vegetables all year round and brew kombucha in the cellar next door. Our wines come from small growers who work without chemistry.',
+        'Korzeń zaczął się od piekarni w piwnicy i słoików z kiszonkami na każdym parapecie. Dziś to 40 miejsc na Mokotowie, kuchnia, która zmienia kartę razem z porami roku, i zespół, który gotuje z tym, co akurat najlepsze w ogrodach i sadach pod Warszawą.\n\nPieczemy chleb na zakwasie codziennie rano, fermentujemy warzywa przez cały rok, a kombuchę robimy w piwnicy obok. Wina wybieramy od małych winiarzy, którzy pracują bez chemii.',
+        'Korzeń started as a basement bakery and jars of ferments on every windowsill. Today it is 40 seats in Mokotów, a kitchen that changes its menu with the seasons and a team that cooks with whatever is best in the gardens and orchards around Warsaw right now.\n\nWe bake sourdough every morning, ferment vegetables all year round and brew kombucha in the cellar next door. Our wines come from small growers who work without chemistry.',
       ),
       text(
         'Dostępność',
