@@ -18,9 +18,12 @@
     "typecheck": "nx run-many -t typecheck"
   },
   "devDependencies": {
+    "@date-fns/tz": "^1.5.0",
     "@eslint/js": "^9.39.5",
     "@nx/eslint-plugin": "^24.1.1",
+    "@types/node": "^24.19.4",
     "@vitest/coverage-v8": "^5.1.2",
+    "date-fns": "^4.4.0",
     "eslint": "^9.39.5",
     "globals": "^17.15.0",
     "nx": "^24.1.1",

@@ -1,0 +1,17 @@
+{
+  "name": "@korzen/vouchers",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "nx": {
+    "tags": [
+      "type:domain"
+    ]
+  },
+  "scripts": {
+    "test": "vitest run --coverage",
+    "lint": "eslint src",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}
