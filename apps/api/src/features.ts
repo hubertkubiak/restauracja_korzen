@@ -7,6 +7,8 @@ import { orderingRouter } from './ordering/routes';
 import { fakeCheckoutRouter } from './ordering/fake-checkout';
 import { afterPaid, finishUnpaid, markOrderPaid } from './ordering/order-service';
 import { vouchersRouter } from './vouchers/routes';
+import { reservationsRouter } from './reservations/routes';
+import { eventsRouter } from './events/routes';
 import { markVoucherPaid } from './vouchers/voucher-flow';
 
 export interface Features {
@@ -45,7 +47,7 @@ export function features(ctx: AppContext): Features {
   }
 
   return {
-    routers: [orderingRouter, fakeCheckoutRouter, vouchersRouter],
+    routers: [orderingRouter, fakeCheckoutRouter, vouchersRouter, reservationsRouter, eventsRouter],
     rawRouters: [stripeWebhookRouter(webhooks)],
     webhooks,
     start: () => () => undefined,
