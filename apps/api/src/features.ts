@@ -5,7 +5,9 @@ import { FakeGateway } from './payments/fake-gateway';
 import { WebhookProcessor, stripeWebhookRouter } from './payments/webhooks';
 import { orderingRouter } from './ordering/routes';
 import { fakeCheckoutRouter } from './ordering/fake-checkout';
-import { finishUnpaid, markOrderPaid } from './ordering/order-service';
+import { afterPaid, finishUnpaid, markOrderPaid } from './ordering/order-service';
+import { vouchersRouter } from './vouchers/routes';
+import { markVoucherPaid } from './vouchers/voucher-flow';
 
 export interface Features {
   routers: ((ctx: AppContext, limiters: Limiters) => Router)[];
@@ -17,15 +19,24 @@ export interface Features {
 
 /** Registry of feature modules (wired in one place for main.ts and tests). */
 export function features(ctx: AppContext): Features {
-  const webhooks = new WebhookProcessor(ctx).register('order', {
-    async paid(c, tx, id, pi) {
-      const paid = await markOrderPaid(c, id, pi, tx);
-      return paid ? () => undefined : undefined;
-    },
-    async failed(c, id, reason) {
-      await finishUnpaid(c, id, reason, 'payment');
-    },
-  });
+  const webhooks = new WebhookProcessor(ctx)
+    .register('order', {
+      async paid(c, tx, id, pi) {
+        const paid = await markOrderPaid(c, id, pi, tx);
+        return paid ? () => afterPaid(c, paid) : undefined;
+      },
+      async failed(c, id, reason) {
+        await finishUnpaid(c, id, reason, 'payment');
+      },
+    })
+    .register('voucher', {
+      async paid(c, tx, id) {
+        return markVoucherPaid(c, tx, id);
+      },
+      async failed() {
+        // Unpaid vouchers simply stay in pending_payment and never get a code.
+      },
+    });
 
   if (ctx.payments instanceof FakeGateway) {
     ctx.payments.deliver = async (raw, sig) => {
@@ -34,7 +45,7 @@ export function features(ctx: AppContext): Features {
   }
 
   return {
-    routers: [orderingRouter, fakeCheckoutRouter],
+    routers: [orderingRouter, fakeCheckoutRouter, vouchersRouter],
     rawRouters: [stripeWebhookRouter(webhooks)],
     webhooks,
     start: () => () => undefined,

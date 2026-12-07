@@ -283,7 +283,8 @@ export async function markOrderPaid(
     }
     return loadFull(tx, orderId);
   };
-  const paid = tx0 ? await run(tx0) : await ctx.db.$transaction(run);
+  if (tx0) return run(tx0); // caller runs afterPaid() once the transaction commits
+  const paid = await ctx.db.$transaction(run);
   if (paid) afterPaid(ctx, paid);
   return paid;
 }
