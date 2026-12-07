@@ -23,6 +23,7 @@
       "@korzen/pricing": ["libs/domain/pricing/src/index.ts"],
       "@korzen/vouchers": ["libs/domain/vouchers/src/index.ts"],
       "@korzen/orders": ["libs/domain/orders/src/index.ts"],
+      "@korzen/reservations": ["libs/domain/reservations/src/index.ts"],
       "@korzen/ui": ["libs/web/ui/src/index.ts"]
     }
   },
