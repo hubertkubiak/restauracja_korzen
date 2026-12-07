@@ -13,7 +13,7 @@
     "build": "node build.mjs",
     "start": "node dist/main.js",
     "test": "vitest run",
-    "lint": "eslint src",
+    "lint": "eslint src test",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

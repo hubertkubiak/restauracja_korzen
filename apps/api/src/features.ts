@@ -11,6 +11,9 @@ import { reservationsRouter } from './reservations/routes';
 import { eventsRouter } from './events/routes';
 import { authRouter } from './admin/auth';
 import { adminRouter } from './admin/routes';
+import { demoRouter } from './demo/routes';
+import { jobDefinitions } from './jobs/jobs';
+import { startScheduler } from './jobs/scheduler';
 import { markVoucherPaid } from './vouchers/voucher-flow';
 
 export interface Features {
@@ -57,9 +60,13 @@ export function features(ctx: AppContext): Features {
       eventsRouter,
       authRouter,
       adminRouter,
+      demoRouter,
     ],
     rawRouters: [stripeWebhookRouter(webhooks)],
     webhooks,
-    start: () => () => undefined,
+    start: () =>
+      ctx.config.JOBS_ENABLED && !ctx.config.isTest
+        ? startScheduler(ctx, jobDefinitions(ctx))
+        : () => undefined,
   };
 }

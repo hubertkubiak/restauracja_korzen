@@ -1,7 +1,7 @@
 import Stripe from 'stripe';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { createTestApp, resetDb } from './helpers';
-import { FakeGateway } from '../src/payments/fake-gateway';
+import { type FakeGateway } from '../src/payments/fake-gateway';
 
 const t = createTestApp();
 const { http, ctx, clock } = t;

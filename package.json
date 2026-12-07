@@ -15,7 +15,11 @@
     "lint": "nx run-many -t lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "nx run-many -t typecheck"
+    "typecheck": "nx run-many -t typecheck",
+    "setup": "prisma migrate deploy && prisma generate && prisma db seed",
+    "seed": "prisma db seed",
+    "db:migrate": "prisma migrate dev",
+    "postinstall": "prisma generate"
   },
   "devDependencies": {
     "@date-fns/tz": "^1.5.0",

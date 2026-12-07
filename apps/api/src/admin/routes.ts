@@ -132,19 +132,17 @@ export function adminRouter(ctx: AppContext, _limiters: Limiters): Router {
 
   r.get('/admin/menu-availability', kitchen, async (_req, res) => {
     const { menu } = await ctx.content.get();
-    res
-      .set('Cache-Control', 'no-store')
-      .json(
-        menu.items
-          .filter((i) => i.status !== 'hidden')
-          .map((i) => ({
-            id: i.id,
-            name: i.name.pl,
-            category: i.category,
-            status: i.status,
-            channel: i.channel,
-          })),
-      );
+    res.set('Cache-Control', 'no-store').json(
+      menu.items
+        .filter((i) => i.status !== 'hidden')
+        .map((i) => ({
+          id: i.id,
+          name: i.name.pl,
+          category: i.category,
+          status: i.status,
+          channel: i.channel,
+        })),
+    );
   });
   r.patch('/admin/menu-availability', kitchen, async (req, res) => {
     const input = MenuAvailabilityPatchSchema.parse(req.body);
