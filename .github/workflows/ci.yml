@@ -1,0 +1,126 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 24
+  DATABASE_URL: postgresql://korzen:korzen@localhost:5432/korzen
+  TEST_DATABASE_URL: postgresql://korzen:korzen@localhost:5432/korzen_test
+
+jobs:
+  quality:
+    name: Lint · test · build
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: korzen
+          POSTGRES_PASSWORD: korzen
+          POSTGRES_DB: korzen
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U korzen" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - name: Create test database
+        run: PGPASSWORD=korzen psql -h localhost -U korzen -c 'CREATE DATABASE korzen_test;'
+      - run: cp .env.example .env
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: apps/web/dist
+          retention-days: 3
+
+  e2e:
+    name: E2E (Playwright + axe)
+    runs-on: ubuntu-latest
+    needs: quality
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: korzen
+          POSTGRES_PASSWORD: korzen
+          POSTGRES_DB: korzen
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U korzen" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: cp .env.example .env
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: apps/web/dist
+      - run: pnpm exec prisma migrate deploy
+      - run: pnpm --filter @korzen/web-e2e exec playwright install --with-deps chromium
+      - run: pnpm --filter @korzen/web-e2e e2e
+        env:
+          CI: 'true'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: apps/web-e2e/playwright-report
+          retention-days: 7
+
+  lighthouse:
+    name: Lighthouse CI (mobile)
+    runs-on: ubuntu-latest
+    needs: quality
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: korzen
+          POSTGRES_PASSWORD: korzen
+          POSTGRES_DB: korzen
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U korzen" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: cp .env.example .env
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: apps/web/dist
+      - run: pnpm run setup
+      - name: Start API and SSR web
+        run: |
+          (cd apps/api && nohup pnpm exec tsx --env-file=../../.env src/main.ts > api.log 2>&1 &)
+          (cd apps/web && PORT=4000 nohup node dist/web/server/server.mjs > web.log 2>&1 &)
+          npx wait-on -t 60000 http://localhost:3000/api/v1/health http://localhost:4000/
+      - run: npx @lhci/cli@0.15.x autorun
+        env:
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
