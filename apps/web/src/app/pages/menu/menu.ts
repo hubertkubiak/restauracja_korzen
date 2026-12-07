@@ -27,7 +27,7 @@ import { MENU_FILTERS, type MenuFilter, applyFilters, parseFilters } from './fil
   imports: [TranslocoPipe, MoneyPipe, Icon, DishCard],
   template: `
     <div class="container page">
-      <h1>{{ 'menu.title' | transloco }}</h1>
+      <h1 class="display page-title">{{ 'menu.title' | transloco }}</h1>
       <p class="lead muted">{{ 'menu.lead' | transloco }}</p>
 
       <nav class="tabs" [attr.aria-label]="'menu.categories' | transloco">
@@ -75,9 +75,13 @@ import { MENU_FILTERS, type MenuFilter, applyFilters, parseFilters } from './fil
         <p class="alert alert--error" role="alert">{{ 'common.error' | transloco }}</p>
       }
 
-      @for (c of menu.value()?.categories ?? []; track c.slug) {
+      @for (c of menu.value()?.categories ?? []; track c.slug; let ci = $index) {
         <section class="category" [id]="c.slug" [attr.aria-labelledby]="'h-' + c.slug">
-          <h2 [id]="'h-' + c.slug">{{ c.name[lang.lang()] }}</h2>
+          <h2 class="section-title" [id]="'h-' + c.slug">
+            <span class="num">{{ (ci + 1).toString().padStart(2, '0') }}</span>{{
+              c.name[lang.lang()]
+            }}
+          </h2>
           @if (c.slug === 'lunch' && lunch(); as l) {
             <p class="alert">
               <strong>{{ 'menu.lunchToday' | transloco }}:</strong> {{ l.soup[lang.lang()] }} +
@@ -87,7 +91,7 @@ import { MENU_FILTERS, type MenuFilter, applyFilters, parseFilters } from './fil
           }
           <div class="grid">
             @for (item of itemsOf(c.slug); track item.id) {
-              <k-dish-card [item]="item" [showArt]="false" />
+              <k-dish-card [item]="item" [showArt]="false" variant="list" />
             } @empty {
               <p class="muted">{{ 'menu.noResults' | transloco }}</p>
             }
@@ -144,13 +148,18 @@ import { MENU_FILTERS, type MenuFilter, applyFilters, parseFilters } from './fil
     .clear {
       border-style: dashed;
     }
+    .page-title {
+      font-size: clamp(3.4rem, 10vw, 7rem);
+      margin-bottom: 8px;
+    }
     .category {
-      padding-top: 28px;
+      padding-top: 56px;
     }
     .grid {
       display: grid;
-      gap: 16px;
+      gap: 0 56px;
       grid-template-columns: 1fr;
+      border-top: 2px solid var(--c-green);
     }
     @media (min-width: 860px) {
       .grid {

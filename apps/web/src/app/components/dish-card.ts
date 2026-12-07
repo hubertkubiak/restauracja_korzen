@@ -20,6 +20,7 @@ const TAG_ICONS: Partial<Record<string, IconName>> = {
   template: `
     <article
       class="dish"
+      [class.list]="variant() === 'list'"
       [class.unavailable]="unavailable()"
       [attr.aria-labelledby]="'dish-' + item().id"
     >
@@ -29,6 +30,7 @@ const TAG_ICONS: Partial<Record<string, IconName>> = {
       <div class="body">
         <div class="head">
           <h3 [id]="'dish-' + item().id">{{ item().name[lang.lang()] }}</h3>
+          <span class="leader" aria-hidden="true"></span>
           <span class="price">{{ item().price | money: lang.lang() }}</span>
         </div>
         <p class="desc">{{ item().description[lang.lang()] }}</p>
@@ -73,6 +75,10 @@ const TAG_ICONS: Partial<Record<string, IconName>> = {
     </article>
   `,
   styles: `
+    :host {
+      display: block;
+      height: 100%;
+    }
     .dish {
       display: flex;
       flex-direction: column;
@@ -81,9 +87,43 @@ const TAG_ICONS: Partial<Record<string, IconName>> = {
       box-shadow: var(--shadow);
       overflow: hidden;
       height: 100%;
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+    .dish:not(.list):hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .dish:not(.list):hover .art {
+      transform: scale(1.04);
+    }
+    /* Editorial "menu card" variant: name · dotted leader · price */
+    .dish.list {
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      border-bottom: 1px solid var(--c-line);
+      overflow: visible;
+    }
+    .dish.list .body {
+      padding: 18px 0 20px;
+    }
+    .dish.list h3 {
+      font-size: 1.3rem;
+    }
+    .dish.list .leader {
+      flex: 1;
+      min-width: 24px;
+      border-bottom: 2px dotted #b9ad95;
+      transform: translateY(-5px);
+    }
+    .dish.list .price {
+      font-size: 1.1rem;
+      color: var(--c-green);
     }
     /* Unavailable: visually muted without lowering text contrast (WCAG AA). */
-    .dish.unavailable {
+    .dish.unavailable:not(.list) {
       background: #f1ede4;
       box-shadow: none;
       border: 2px dashed var(--c-line);
@@ -93,7 +133,19 @@ const TAG_ICONS: Partial<Record<string, IconName>> = {
       text-decoration-thickness: 1px;
     }
     .art {
-      aspect-ratio: 16 / 7;
+      aspect-ratio: 4 / 3;
+      transition: transform 0.5s ease;
+    }
+    :host(.feature) .art {
+      aspect-ratio: auto;
+      flex: 1;
+      min-height: 280px;
+    }
+    :host(.feature) h3 {
+      font-size: 1.6rem;
+    }
+    :host(.feature) .body {
+      flex: none;
     }
     .body {
       padding: 16px 18px 18px;
@@ -107,6 +159,12 @@ const TAG_ICONS: Partial<Record<string, IconName>> = {
       justify-content: space-between;
       gap: 12px;
       align-items: baseline;
+    }
+    .leader {
+      display: none;
+    }
+    .dish.list .leader {
+      display: block;
     }
     h3 {
       font-size: 1.12rem;
@@ -151,6 +209,8 @@ export class DishCard {
   readonly item = input.required<MenuItem>();
   readonly addable = input(false);
   readonly showArt = input(true);
+  /** `card` (with art) or `list` — typographic menu-card row. */
+  readonly variant = input<'card' | 'list'>('card');
   readonly add = output<MenuItem>();
   protected readonly unavailable = computed(() => this.item().status === 'unavailable');
   protected tagIcon(tag: string): IconName {

@@ -66,8 +66,10 @@ import { LangService } from '../core/i18n/i18n';
   `,
   styles: `
     .header {
-      background: var(--c-cream);
-      border-bottom: 1px solid var(--c-line);
+      background: rgb(246 241 231 / 82%);
+      backdrop-filter: saturate(1.4) blur(14px);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      border-bottom: 1px solid rgb(31 59 45 / 10%);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -76,7 +78,7 @@ import { LangService } from '../core/i18n/i18n';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 68px;
+      min-height: 72px;
       gap: 16px;
     }
     .brand {
@@ -104,16 +106,33 @@ import { LangService } from '../core/i18n/i18n';
       padding: 0;
     }
     ul a {
+      position: relative;
       color: var(--c-ink);
       text-decoration: none;
       font-weight: 500;
-      padding: 8px 10px;
-      border-radius: 8px;
+      letter-spacing: 0.01em;
+      padding: 10px 12px;
+    }
+    ul a::after {
+      content: '';
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--c-terracotta);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
     }
     ul a:hover,
     ul a.active {
       color: var(--c-green);
-      background: var(--c-cream-200);
+    }
+    ul a:hover::after,
+    ul a.active::after {
+      transform: scaleX(1);
     }
     .actions {
       display: flex;

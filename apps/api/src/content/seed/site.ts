@@ -11,8 +11,8 @@ import type {
 export const BUSINESS: BusinessInfo = {
   name: 'Korzeń — kuchnia roślinna',
   tagline: {
-    pl: 'Jedzenie, które smakuje. Przy okazji roślinne.',
-    en: 'Food that tastes great. Plant-based, by the way.',
+    pl: 'Rośliny w roli głównej.',
+    en: 'Plants take centre stage.',
   },
   address: { street: 'ul. Przykładowa 12', postcode: '02-512', city: 'Warszawa' },
   phone: '+48 22 100 20 30',

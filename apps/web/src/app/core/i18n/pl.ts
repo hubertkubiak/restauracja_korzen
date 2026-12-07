@@ -50,6 +50,28 @@ export const pl = {
     closed: 'Zamknięte',
   },
   home: {
+    heroEyebrow: 'Kuchnia roślinna · Mokotów, Warszawa',
+    heroLine1: 'Rośliny',
+    heroLine2: 'w roli głównej.',
+    heroLead:
+      'Sezonowe warzywa, fermentacje z naszej piwnicy, chleb na zakwasie z własnej piekarni i naturalne wina. Gotujemy tak, żeby nikt nie pytał o mięso.',
+    address: 'ul. Przykładowa 12 · 02-512 Warszawa',
+    marquee: [
+      'Fermentacje',
+      'Zakwas z własnej piekarni',
+      'Sezonowo',
+      'Naturalne wina',
+      'Kombucha z piwnicy',
+      'Lokalni dostawcy',
+    ],
+    todayTitle: 'Dziś w Korzeniu',
+    storyTitle: 'Kuchnia, która nie musi niczego udowadniać',
+    storyText:
+      'Zaczęliśmy od piekarni w piwnicy i słoików z kiszonkami na każdym parapecie. Dziś gotujemy z tym, co akurat rośnie pod Warszawą — i robimy to z pełnym przekonaniem.',
+    storyMore: 'Poznaj nas',
+    statSeats: 'miejsc przy stołach',
+    statPlant: 'roślinne menu',
+    statSuppliers: 'lokalnych dostawców',
     title: 'Kuchnia roślinna na Mokotowie',
     lead: 'Sezonowe warzywa, fermentacje z naszej piwnicy, chleb na zakwasie z własnej piekarni i naturalne wina. 40 miejsc, dużo powietrza.',
     ctaOrder: 'Zamów online',
@@ -347,7 +369,7 @@ export const pl = {
     days: ['', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela'],
   },
   footer: {
-    tagline: 'Jedzenie, które smakuje. Przy okazji roślinne.',
+    tagline: 'Rośliny w roli głównej.',
     hours: 'Godziny',
     links: 'Na skróty',
     legal: 'Informacje',

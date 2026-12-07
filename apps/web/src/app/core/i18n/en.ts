@@ -51,6 +51,28 @@ export const en: Dict = {
     closed: 'Closed',
   },
   home: {
+    heroEyebrow: 'Plant-based kitchen · Mokotów, Warsaw',
+    heroLine1: 'Plants',
+    heroLine2: 'take centre stage.',
+    heroLead:
+      'Seasonal vegetables, ferments from our cellar, sourdough from our own bakery and natural wines. Cooked so well that nobody asks about meat.',
+    address: 'ul. Przykładowa 12 · 02-512 Warsaw',
+    marquee: [
+      'Ferments',
+      'House sourdough',
+      'Seasonal',
+      'Natural wines',
+      'Cellar kombucha',
+      'Local growers',
+    ],
+    todayTitle: 'Today at Korzeń',
+    storyTitle: 'A kitchen with nothing to prove',
+    storyText:
+      'We started with a basement bakery and jars of ferments on every windowsill. Today we cook with whatever grows around Warsaw right now — with full conviction.',
+    storyMore: 'Meet us',
+    statSeats: 'seats',
+    statPlant: 'plant-based menu',
+    statSuppliers: 'local growers',
     title: 'Plant-based kitchen in Mokotów',
     lead: 'Seasonal vegetables, ferments from our cellar, sourdough from our own bakery and natural wines. 40 seats and plenty of air.',
     ctaOrder: 'Order online',
@@ -347,7 +369,7 @@ export const en: Dict = {
     days: ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
   },
   footer: {
-    tagline: 'Food that tastes great. Plant-based, by the way.',
+    tagline: 'Plants take centre stage.',
     hours: 'Hours',
     links: 'Quick links',
     legal: 'Information',

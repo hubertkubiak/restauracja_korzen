@@ -33,7 +33,7 @@ Projekt portfolio · restauracja jest fikcyjna · płatności wyłącznie w tryb
 <td><img src="docs/screenshots/kitchen.jpg" alt="Tablica kuchni w panelu" /></td>
 </tr>
 <tr>
-<td align="center">Menu z filtrami alergenów (stan w URL)</td>
+<td align="center">Menu w stylu karty restauracyjnej, z filtrami alergenów w URL</td>
 <td align="center">Panel kuchni — nowe zamówienie na żywo</td>
 </tr>
 <tr>
