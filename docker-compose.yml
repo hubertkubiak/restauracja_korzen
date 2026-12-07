@@ -1,0 +1,40 @@
+name: korzen
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: korzen
+      POSTGRES_PASSWORD: korzen
+      POSTGRES_DB: korzen
+      TZ: UTC
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U korzen']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - '1025:1025' # SMTP
+      - '8025:8025' # Web UI
+
+  # Forwards Stripe test-mode webhooks to the local API.
+  # Start with: docker compose --profile stripe up -d stripe-cli
+  stripe-cli:
+    image: stripe/stripe-cli:latest
+    profiles: ['stripe']
+    command: listen --forward-to http://host.docker.internal:3000/api/v1/webhooks/stripe
+    environment:
+      STRIPE_API_KEY: ${STRIPE_SECRET_KEY:-}
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+
+volumes:
+  pgdata:
