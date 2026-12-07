@@ -4,6 +4,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { Toasts } from '@korzen/ui';
 import { filter } from 'rxjs';
 import { Analytics } from './core/analytics';
+import { ConsentBanner } from './components/consent-banner';
 import { ContentStore } from './core/content';
 import { DemoBar, InfoBars, MobileBar } from './layout/bars';
 import { Footer } from './layout/footer';
@@ -11,7 +12,17 @@ import { Header } from './layout/header';
 
 @Component({
   selector: 'k-root',
-  imports: [RouterOutlet, TranslocoPipe, Header, Footer, DemoBar, InfoBars, MobileBar, Toasts],
+  imports: [
+    RouterOutlet,
+    TranslocoPipe,
+    Header,
+    Footer,
+    DemoBar,
+    InfoBars,
+    MobileBar,
+    Toasts,
+    ConsentBanner,
+  ],
   template: `
     @if (chrome()) {
       <a class="skip-link" href="#main">{{ 'common.skip' | transloco }}</a>
@@ -25,6 +36,8 @@ import { Header } from './layout/header';
       <router-outlet />
     }
     <k-toasts />
+    <!-- No consent needed by default (cookieless analytics); flip when adding tracking that needs it. -->
+    <k-consent-banner [required]="false" />
   `,
 })
 export class App {
