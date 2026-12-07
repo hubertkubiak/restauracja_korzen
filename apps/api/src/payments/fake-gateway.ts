@@ -35,9 +35,9 @@ export class FakeGateway implements PaymentGateway {
       paymentIntentId: `pi_fake_${randomId(12)}`,
       state: 'open',
     });
-    const url = new URL('/__fake-checkout', this.webUrl);
-    url.searchParams.set('session', id);
-    return { sessionId: id, url: url.toString() };
+    // Relative URL: the fake page is served by the same web origin that proxies the API.
+    void this.webUrl;
+    return { sessionId: id, url: `/__fake-checkout?session=${encodeURIComponent(id)}` };
   }
 
   getSession(id: string): FakeSession | undefined {

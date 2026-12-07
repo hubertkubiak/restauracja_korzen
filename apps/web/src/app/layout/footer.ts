@@ -31,8 +31,7 @@ import { LangService } from '../core/i18n/i18n';
           <ul class="hours">
             @for (row of hours(); track row.day) {
               <li>
-                <span>{{ row.label }}</span
-                ><span>{{ row.value }}</span>
+                <span>{{ row.label }}</span><span>{{ row.value }}</span>
               </li>
             }
           </ul>

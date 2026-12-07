@@ -1,7 +1,7 @@
 import { RenderMode, type ServerRoute } from '@angular/ssr';
 
 /** Client-only: personal / dynamic pages and the staff panel (no SEO value, uses cookies). */
-const clientOnly: string[] = [];
+const clientOnly = ['__fake-checkout', 'zamow/koszyk', 'zamow/status/:publicId'];
 
 export const serverRoutes: ServerRoute[] = [
   ...clientOnly.flatMap((path): ServerRoute[] => [

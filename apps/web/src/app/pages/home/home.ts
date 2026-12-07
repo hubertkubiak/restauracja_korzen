@@ -99,8 +99,7 @@ import { HeroArt } from '../../components/hero-art';
         <ul class="suppliers">
           @for (s of home.value()?.suppliers ?? []; track s.name) {
             <li class="card">
-              <strong>{{ s.name }}</strong
-              ><span class="muted">{{ s.place }}</span
+              <strong>{{ s.name }}</strong><span class="muted">{{ s.place }}</span
               ><span>{{ s.what[lang.lang()] }}</span>
             </li>
           }
