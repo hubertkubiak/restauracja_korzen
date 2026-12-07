@@ -3,7 +3,7 @@ export default ({ env }) => ({
   connection: {
     client: 'postgres',
     connection: {
-      connectionString: env('CMS_DATABASE_URL', 'postgresql://korzen:korzen@localhost:5432/korzen_cms'),
+      connectionString: env('CMS_DATABASE_URL', 'postgresql://korzen:korzen@localhost:5433/korzen_cms'),
       ssl: env.bool('DATABASE_SSL', false) && { rejectUnauthorized: false },
     },
     pool: { min: 0, max: 5 },

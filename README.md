@@ -110,7 +110,7 @@ pnpm dev                      # web :4200 · api :3000 · cms :1337 (jeśli zain
 - Bez kluczy Stripe aplikacja działa w trybie **`STRIPE_FAKE`** (lokalna bramka testowa).
 - Bez Strapi API korzysta z wbudowanego seeda treści. Pełny CMS: `pnpm cms:install`, start (`pnpm dev`), wpisz do `.env` tokeny wypisane w logu CMS, potem `pnpm seed:cms`.
 - Uwaga: `pnpm setup` (bez `run`) to wbudowana komenda pnpm — używaj `pnpm run setup`.
-- Port 5432 zajęty? Ustaw `POSTGRES_PORT` i port w `DATABASE_URL` w `.env`.
+- Postgres z `docker compose` działa na porcie **5433** (żeby nie kolidować z lokalnie zainstalowanym Postgresem na 5432). Inny port? Zmień `POSTGRES_PORT` i porty w `*_DATABASE_URL` w `.env`.
 
 Przydatne komendy: `pnpm lint` · `pnpm test` · `pnpm build` · `pnpm --filter @korzen/web-e2e e2e` · `pnpm run seed` (reset danych demo).
 

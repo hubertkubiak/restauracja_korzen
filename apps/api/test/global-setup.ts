@@ -7,7 +7,7 @@ export default function setup() {
   const root = resolve(import.meta.dirname, '../../..');
   loadEnv({ path: resolve(root, '.env'), quiet: true });
   const url =
-    process.env['TEST_DATABASE_URL'] ?? 'postgresql://korzen:korzen@localhost:5432/korzen_test';
+    process.env['TEST_DATABASE_URL'] ?? 'postgresql://korzen:korzen@localhost:5433/korzen_test';
   execSync('pnpm exec prisma migrate deploy', {
     cwd: root,
     env: { ...process.env, DATABASE_URL: url },

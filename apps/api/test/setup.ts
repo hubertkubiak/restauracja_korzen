@@ -4,7 +4,7 @@ import { config as loadEnv } from 'dotenv';
 loadEnv({ path: resolve(import.meta.dirname, '../../../.env'), quiet: true });
 process.env['NODE_ENV'] = 'test';
 process.env['DATABASE_URL'] =
-  process.env['TEST_DATABASE_URL'] ?? 'postgresql://korzen:korzen@localhost:5432/korzen_test';
+  process.env['TEST_DATABASE_URL'] ?? 'postgresql://korzen:korzen@localhost:5433/korzen_test';
 process.env['STRIPE_FAKE'] = 'true';
 process.env['STRIPE_WEBHOOK_SECRET'] = 'whsec_test_secret';
 process.env['STRAPI_READ_TOKEN'] = '';

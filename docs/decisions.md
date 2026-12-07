@@ -60,7 +60,7 @@ Zamiast zdjęć stockowych: ilustracja SVG w hero i generowane gradienty dla da�
 
 ## ADR-015 · Port Postgresa konfigurowalny
 
-`docker-compose.yml` używa `${POSTGRES_PORT:-5432}` — na maszynach z lokalnym Postgresem wystarczy zmienić port w `.env`.
+Kontener Postgresa wystawia domyślnie port **5433** (`${POSTGRES_PORT:-5433}` w `docker-compose.yml`, wartości w `.env.example`). Na wielu maszynach (szczególnie Windows) 5432 zajmuje lokalnie zainstalowany Postgres — połączenia z `localhost` trafiałyby wtedy do niego i kończyły się błędem `P1000`. Wewnątrz sieci kontenerów (CI, `docker-compose.prod.yml`) baza nadal działa na 5432.
 
 ## ADR-016 · Jedna instancja API
 
