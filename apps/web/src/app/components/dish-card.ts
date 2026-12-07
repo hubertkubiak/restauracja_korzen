@@ -82,9 +82,15 @@ const TAG_ICONS: Partial<Record<string, IconName>> = {
       overflow: hidden;
       height: 100%;
     }
+    /* Unavailable: visually muted without lowering text contrast (WCAG AA). */
     .dish.unavailable {
-      opacity: 0.6;
-      filter: grayscale(0.6);
+      background: #f1ede4;
+      box-shadow: none;
+      border: 2px dashed var(--c-line);
+    }
+    .dish.unavailable h3 {
+      text-decoration: line-through;
+      text-decoration-thickness: 1px;
     }
     .art {
       aspect-ratio: 16 / 7;

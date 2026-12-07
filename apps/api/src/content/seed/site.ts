@@ -135,7 +135,7 @@ export const VOUCHERS: VoucherSettings = {
     {
       id: 'urodziny',
       name: { pl: 'Urodziny', en: 'Birthday' },
-      colors: { background: '#C4623A', foreground: '#FFFFFF', accent: '#1F3B2D' },
+      colors: { background: '#9C4824', foreground: '#FFFFFF', accent: '#F6F1E7' },
     },
     {
       id: 'swieta',

@@ -38,6 +38,8 @@ const EnvSchema = z.object({
     .optional()
     .transform((v) => v !== 'false'),
   LOG_LEVEL: z.string().default('info'),
+  /** E2E only — never enable on a public instance */
+  RATE_LIMIT_DISABLED: bool,
 });
 
 export type Config = z.infer<typeof EnvSchema> & {

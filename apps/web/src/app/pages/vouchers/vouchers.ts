@@ -192,7 +192,7 @@ import { Turnstile } from '../../components/turnstile';
               aria-hidden="true"
             >
               <span class="p-logo">Korzeń</span>
-              <span class="p-kind" [style.color]="tpl()?.colors?.accent">{{
+              <span class="p-kind" [style.border-color]="tpl()?.colors?.accent">{{
                 'vouchers.title' | transloco
               }}</span>
               <span class="p-amount">{{ finalAmount() | money: lang.lang() }}</span>
@@ -289,6 +289,9 @@ import { Turnstile } from '../../components/turnstile';
       font-weight: 600;
     }
     .p-kind {
+      border-bottom: 3px solid;
+      align-self: flex-start;
+      padding-bottom: 2px;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       font-weight: 700;

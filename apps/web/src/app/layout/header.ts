@@ -43,9 +43,10 @@ import { LangService } from '../core/i18n/i18n';
               class="lang"
               [href]="switchUrl()"
               [attr.hreflang]="lang.lang() === 'pl' ? 'en' : 'pl'"
-              [attr.aria-label]="'common.langLabel' | transloco"
+              [attr.lang]="lang.lang() === 'pl' ? 'en' : 'pl'"
             >
-              {{ 'common.langShort' | transloco }}
+              {{ 'common.langShort' | transloco
+              }}<span class="visually-hidden"> — {{ 'common.lang' | transloco }}</span>
             </a>
             <a
               class="btn btn--sm cart"

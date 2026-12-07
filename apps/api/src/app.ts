@@ -17,7 +17,7 @@ export interface AppOptions {
 
 export function createApp(ctx: AppContext, options: AppOptions = {}) {
   const app = express();
-  const limiters = createLimiters(ctx.config.isTest);
+  const limiters = createLimiters(ctx.config.isTest || ctx.config.RATE_LIMIT_DISABLED);
 
   app.disable('x-powered-by');
   app.set('trust proxy', 1);

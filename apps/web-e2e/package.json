@@ -1,0 +1,23 @@
+{
+  "name": "@korzen/web-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "nx": {
+    "tags": [
+      "scope:web"
+    ],
+    "implicitDependencies": [
+      "@korzen/web",
+      "@korzen/api"
+    ]
+  },
+  "scripts": {
+    "e2e": "playwright test",
+    "lint": "eslint tests playwright.config.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2"
+  }
+}
