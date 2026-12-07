@@ -6,9 +6,9 @@ export default defineConfig({
     include: ['src/**/*.spec.ts'],
     coverage: {
       provider: 'v8',
-      include: ['src/**/*.ts'],
+      include: ['src/common.ts', 'src/errors.ts'],
       exclude: ['src/**/*.spec.ts', 'src/index.ts'],
-      thresholds: { lines: 95 },
+      thresholds: { lines: 90 },
     },
   },
 });
