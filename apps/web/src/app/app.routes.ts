@@ -62,6 +62,7 @@ const pages: Routes = [
 ];
 
 export const routes: Routes = [
+  { path: 'panel', loadChildren: () => import('./panel/panel.routes').then((m) => m.panelRoutes) },
   {
     path: '__fake-checkout',
     canActivate: [() => (inject(LangService).set('pl'), true)],

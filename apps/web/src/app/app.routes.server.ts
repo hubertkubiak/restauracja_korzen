@@ -2,6 +2,8 @@ import { RenderMode, type ServerRoute } from '@angular/ssr';
 
 /** Client-only: personal / dynamic pages and the staff panel (no SEO value, uses cookies). */
 const clientOnly = [
+  'panel',
+  'panel/**',
   '__fake-checkout',
   'zamow/koszyk',
   'zamow/status/:publicId',
