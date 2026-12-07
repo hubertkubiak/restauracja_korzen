@@ -9,11 +9,9 @@ function limiter(windowMs: number, limit: number, disabled: boolean, extra: Part
     legacyHeaders: false,
     skip: () => disabled,
     handler: (_req, res) => {
-      res
-        .status(429)
-        .json({
-          error: { code: ErrorCode.RATE_LIMITED, message: 'Zbyt wiele prób. Spróbuj później.' },
-        });
+      res.status(429).json({
+        error: { code: ErrorCode.RATE_LIMITED, message: 'Zbyt wiele prób. Spróbuj później.' },
+      });
     },
     ...extra,
   });

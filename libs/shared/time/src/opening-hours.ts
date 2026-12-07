@@ -17,27 +17,28 @@ export interface WeeklyHours {
   onlineOrdersClose?: LocalTime;
 }
 
-export interface HoursException {
+export interface HoursException<N = string> {
   date: LocalDate;
   closed: boolean;
   open?: LocalTime;
   close?: LocalTime;
-  note?: string;
+  note?: N;
 }
 
-export interface OpeningHours {
+/** `N` is the type of exception notes (plain string or a localized object). */
+export interface OpeningHours<N = string> {
   weekly: WeeklyHours[];
-  exceptions: HoursException[];
+  exceptions: HoursException<N>[];
 }
 
 /** Effective schedule of one local day, as minutes since that day's midnight (close may be > 1440). */
-export interface DaySchedule {
+export interface DaySchedule<N = string> {
   date: LocalDate;
   open: number;
   close: number;
   kitchenClose: number;
   onlineOrdersClose: number;
-  note?: string;
+  note?: N;
 }
 
 /** Defaults from the restaurant rules: kitchen closes 30 min, online orders 60 min before closing. */
@@ -56,7 +57,7 @@ function relativeTo(open: number, time: LocalTime | undefined, fallback: number)
   return t < open ? t + 1440 : t;
 }
 
-export function getDaySchedule(hours: OpeningHours, date: LocalDate): DaySchedule | null {
+export function getDaySchedule<N>(hours: OpeningHours<N>, date: LocalDate): DaySchedule<N> | null {
   const exception = hours.exceptions.find((e) => e.date === date);
   const weekly = hours.weekly.find((w) => w.day === isoWeekday(date));
   if (exception) {
@@ -97,8 +98,8 @@ export interface ScheduleWindow {
   end: Date;
 }
 
-export function scheduleWindow(
-  schedule: DaySchedule,
+export function scheduleWindow<N>(
+  schedule: DaySchedule<N>,
   until: number = schedule.close,
 ): ScheduleWindow {
   return { start: zonedToUtc(schedule.date, schedule.open), end: zonedToUtc(schedule.date, until) };
@@ -108,7 +109,7 @@ export function scheduleWindow(
  * Finds the schedule whose opening window contains the instant. Checks the previous day too,
  * so that "open until 01:00" works after midnight.
  */
-export function scheduleAt(hours: OpeningHours, instant: Date): DaySchedule | null {
+export function scheduleAt<N>(hours: OpeningHours<N>, instant: Date): DaySchedule<N> | null {
   const today = localDateOf(instant);
   for (const date of [addDays(today, -1), today]) {
     const s = getDaySchedule(hours, date);
@@ -119,23 +120,23 @@ export function scheduleAt(hours: OpeningHours, instant: Date): DaySchedule | nu
   return null;
 }
 
-export function isOpenAt(hours: OpeningHours, instant: Date): boolean {
+export function isOpenAt<N>(hours: OpeningHours<N>, instant: Date): boolean {
   return scheduleAt(hours, instant) !== null;
 }
 
-export function isAcceptingOnlineOrdersAt(hours: OpeningHours, instant: Date): boolean {
+export function isAcceptingOnlineOrdersAt<N>(hours: OpeningHours<N>, instant: Date): boolean {
   const s = scheduleAt(hours, instant);
   if (!s) return false;
   return instant < zonedToUtc(s.date, s.onlineOrdersClose);
 }
 
-export type TodayStatus =
-  | { state: 'open'; schedule: DaySchedule }
-  | { state: 'before_open'; schedule: DaySchedule }
-  | { state: 'closed'; next: DaySchedule | null; nextInDays: number | null; note?: string };
+export type TodayStatus<N = string> =
+  | { state: 'open'; schedule: DaySchedule<N> }
+  | { state: 'before_open'; schedule: DaySchedule<N> }
+  | { state: 'closed'; next: DaySchedule<N> | null; nextInDays: number | null; note?: N };
 
 /** Data for the "today" bar on the home page. Looks up to 14 days ahead for the next opening. */
-export function todayStatus(hours: OpeningHours, now: Date): TodayStatus {
+export function todayStatus<N>(hours: OpeningHours<N>, now: Date): TodayStatus<N> {
   const current = scheduleAt(hours, now);
   if (current) return { state: 'open', schedule: current };
   const today = localDateOf(now);

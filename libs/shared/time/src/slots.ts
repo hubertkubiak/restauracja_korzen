@@ -26,8 +26,8 @@ export function generateSlots(
 }
 
 /** Reservation slots: every 15 min from opening, last one `lastBeforeCloseMin` before closing. */
-export function reservationSlots(
-  hours: OpeningHours,
+export function reservationSlots<N>(
+  hours: OpeningHours<N>,
   date: LocalDate,
   now: Date,
   lastBeforeCloseMin = 90,
@@ -41,8 +41,8 @@ export function reservationSlots(
  * Online order slots for a given date: from opening + lead time until online orders close.
  * For today only slots at least `leadMinutes` from now are returned.
  */
-export function orderSlots(
-  hours: OpeningHours,
+export function orderSlots<N>(
+  hours: OpeningHours<N>,
   date: LocalDate,
   now: Date,
   leadMinutes: number,

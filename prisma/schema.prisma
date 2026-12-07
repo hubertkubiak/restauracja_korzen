@@ -104,6 +104,7 @@ model Order {
   voucherId             String?     @db.Uuid
   invoice               Json?
   stripeSessionId       String?     @unique
+  checkoutUrl           String?
   stripePaymentIntentId String?
   refundedAmount        Int         @default(0)
   posRegistered         Boolean     @default(false)
