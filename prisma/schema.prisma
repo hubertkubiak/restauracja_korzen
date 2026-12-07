@@ -1,0 +1,298 @@
+// Korzeń — data model (spec §10.3). All money in grosze (Int), all timestamps UTC.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../apps/api/src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OrderType {
+  pickup
+  delivery
+}
+
+enum OrderStatus {
+  pending_payment
+  paid
+  accepted
+  in_preparation
+  ready
+  out_for_delivery
+  completed
+  expired
+  payment_failed
+  rejected
+  cancelled
+}
+
+enum VoucherStatus {
+  pending_payment
+  active
+  exhausted
+  expired
+}
+
+enum VoucherTxType {
+  purchase
+  hold
+  release
+  capture
+  redeem
+  adjust
+  expire
+}
+
+enum PromoKind {
+  percent
+  amount
+}
+
+enum ReservationStatus {
+  pending
+  confirmed
+  rejected
+  cancelled
+}
+
+enum InquiryStatus {
+  new
+  in_contact
+  closed
+}
+
+enum StaffRole {
+  owner
+  manager
+  kitchen
+  floor
+}
+
+enum OutboxChannel {
+  email
+  sms
+}
+
+model Order {
+  id                    String      @id @default(uuid()) @db.Uuid
+  seq                   Int         @unique @default(autoincrement())
+  publicId              String      @unique
+  type                  OrderType
+  status                OrderStatus @default(pending_payment)
+  scheduledFor          DateTime?
+  isAsap                Boolean
+  etaAt                 DateTime?
+  locale                String      @default("pl")
+  customerName          String
+  phone                 String
+  email                 String
+  address               Json?
+  notes                 String      @default("")
+  cutlery               Boolean     @default(false)
+  itemsSubtotal         Int
+  promoDiscount         Int
+  packagingFee          Int
+  deliveryFee           Int
+  tip                   Int
+  voucherAmount         Int
+  amountToPay           Int
+  total                 Int
+  promoCodeId           String?     @db.Uuid
+  voucherId             String?     @db.Uuid
+  invoice               Json?
+  stripeSessionId       String?     @unique
+  stripePaymentIntentId String?
+  refundedAmount        Int         @default(0)
+  posRegistered         Boolean     @default(false)
+  idempotencyKey        String?     @unique
+  clientIp              String?
+  demoSid               String?
+  paidAt                DateTime?
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+
+  promoCode PromoCode?           @relation(fields: [promoCodeId], references: [id])
+  voucher   Voucher?             @relation(fields: [voucherId], references: [id])
+  items     OrderItem[]
+  events    OrderEvent[]
+  voucherTx VoucherTransaction[]
+
+  @@index([status, scheduledFor])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id           String @id @default(uuid()) @db.Uuid
+  orderId      String @db.Uuid
+  menuItemId   String
+  nameSnapshot String
+  unitPrice    Int
+  quantity     Int
+  options      Json
+  notes        String @default("")
+  lineTotal    Int
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}
+
+model OrderEvent {
+  id         String       @id @default(uuid()) @db.Uuid
+  orderId    String       @db.Uuid
+  fromStatus OrderStatus?
+  toStatus   OrderStatus
+  actor      String
+  meta       Json?
+  createdAt  DateTime     @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
+}
+
+model Voucher {
+  id              String        @id @default(uuid()) @db.Uuid
+  codeHash        String        @unique
+  codeLast4       String
+  initialAmount   Int
+  expiresAt       DateTime
+  template        String
+  buyer           Json
+  recipient       Json?
+  dedication      String?
+  sendAt          DateTime?
+  sentAt          DateTime?
+  status          VoucherStatus @default(pending_payment)
+  stripeSessionId String?       @unique
+  /// Encrypted (AES-GCM) plaintext code, kept only until delivery e-mails are sent.
+  codeSealed      String?
+  locale          String        @default("pl")
+  demoSid         String?
+  createdAt       DateTime      @default(now())
+
+  transactions VoucherTransaction[]
+  orders       Order[]
+
+  @@index([codeLast4])
+  @@index([status, sendAt])
+}
+
+model VoucherTransaction {
+  id        String        @id @default(uuid()) @db.Uuid
+  voucherId String        @db.Uuid
+  type      VoucherTxType
+  amount    Int
+  orderId   String?       @db.Uuid
+  actor     String
+  reason    String?
+  createdAt DateTime      @default(now())
+
+  voucher Voucher @relation(fields: [voucherId], references: [id], onDelete: Cascade)
+  order   Order?  @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([voucherId, createdAt])
+}
+
+model PromoCode {
+  id        String    @id @default(uuid()) @db.Uuid
+  code      String    @unique
+  kind      PromoKind
+  value     Int
+  minOrder  Int       @default(0)
+  validFrom DateTime
+  validTo   DateTime
+  maxUses   Int?
+  usedCount Int       @default(0)
+  active    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+
+  orders Order[]
+}
+
+model Reservation {
+  id             String            @id @default(uuid()) @db.Uuid
+  startsAt       DateTime
+  guests         Int
+  name           String
+  phone          String
+  email          String
+  notes          String            @default("")
+  staffNotes     String            @default("")
+  status         ReservationStatus @default(pending)
+  cancelToken    String            @unique
+  locale         String            @default("pl")
+  reminderSentAt DateTime?
+  demoSid        String?
+  createdAt      DateTime          @default(now())
+
+  @@index([startsAt])
+}
+
+model EventInquiry {
+  id        String        @id @default(uuid()) @db.Uuid
+  kind      String
+  date      String
+  guests    Int
+  budget    Int?
+  message   String
+  name      String
+  email     String
+  phone     String
+  status    InquiryStatus @default(new)
+  eventSlug String?
+  createdAt DateTime      @default(now())
+}
+
+model StaffUser {
+  id           String    @id @default(uuid()) @db.Uuid
+  email        String    @unique
+  passwordHash String
+  role         StaffRole
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+
+  sessions Session[]
+}
+
+model Session {
+  id        String   @id
+  userId    String   @db.Uuid
+  csrfToken String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user StaffUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model StripeEvent {
+  id          String   @id
+  type        String
+  processedAt DateTime @default(now())
+}
+
+model DemoOutbox {
+  id             String        @id @default(uuid()) @db.Uuid
+  demoSid        String
+  channel        OutboxChannel
+  to             String
+  subject        String?
+  bodyHtml       String?
+  bodyText       String
+  attachment     Bytes?
+  attachmentName String?
+  createdAt      DateTime      @default(now())
+
+  @@index([demoSid, createdAt])
+}
+
+model AppSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
