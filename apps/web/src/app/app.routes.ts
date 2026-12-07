@@ -22,6 +22,30 @@ const pages: Routes = [
     loadComponent: () => import('./pages/order/status').then((m) => m.StatusPage),
   },
   {
+    path: 'rezerwacja',
+    loadComponent: () => import('./pages/reservation/reservation').then((m) => m.ReservationPage),
+  },
+  {
+    path: 'rezerwacja/anuluj/:token',
+    loadComponent: () => import('./pages/reservation/cancel').then((m) => m.CancelReservationPage),
+  },
+  {
+    path: 'vouchery',
+    loadComponent: () => import('./pages/vouchers/vouchers').then((m) => m.VouchersPage),
+  },
+  {
+    path: 'vouchery/sprawdz',
+    loadComponent: () => import('./pages/vouchers/check').then((m) => m.VoucherCheckPage),
+  },
+  {
+    path: 'demo',
+    loadComponent: () => import('./pages/demo/demo-guide').then((m) => m.DemoGuidePage),
+  },
+  {
+    path: 'demo/skrzynka',
+    loadComponent: () => import('./pages/demo/inbox').then((m) => m.InboxPage),
+  },
+  {
     path: 'wydarzenia',
     loadComponent: () => import('./pages/events/events').then((m) => m.EventsPage),
   },

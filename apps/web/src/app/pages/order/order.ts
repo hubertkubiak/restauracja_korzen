@@ -180,8 +180,9 @@ import { OptionsDialog } from '../../components/options-dialog';
           <k-cart-lines />
           @if (cart.count() > 0) {
             <p class="sum">
-              <span>{{ 'cart.subtotal' | transloco }}</span
-              ><span class="price">{{ cart.estimate() | money: lang.lang() }}</span>
+              <span>{{ 'cart.subtotal' | transloco }}</span><span class="price">{{
+                cart.estimate() | money: lang.lang()
+              }}</span>
             </p>
             <a class="btn btn--block" [routerLink]="lang.link('/zamow/koszyk')">{{
               'order.goToCart' | transloco

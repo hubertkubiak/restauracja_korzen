@@ -17,8 +17,7 @@ import { Seo } from '../core/seo';
         <p class="muted">{{ 'fakeCheckout.info' | transloco }}</p>
         @if (s.value(); as x) {
           <p>
-            <strong>{{ x.description }}</strong
-            ><br />{{ x.email }}
+            <strong>{{ x.description }}</strong><br />{{ x.email }}
           </p>
           <p class="amount">{{ x.amount | money }}</p>
           <div class="actions">
