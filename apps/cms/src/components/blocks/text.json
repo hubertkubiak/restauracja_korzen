@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_blocks_text",
+  "info": {
+    "displayName": "Tekst"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "body": {
+      "type": "text"
+    }
+  }
+}

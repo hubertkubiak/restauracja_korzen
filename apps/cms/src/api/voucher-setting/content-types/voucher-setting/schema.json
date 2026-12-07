@@ -1,0 +1,64 @@
+{
+  "kind": "singleType",
+  "collectionName": "voucher_setting",
+  "info": {
+    "singularName": "voucher-setting",
+    "pluralName": "voucher-settings",
+    "displayName": "Ustawienia voucherów"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "presetAmounts": {
+      "type": "json",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "customMin": {
+      "type": "integer",
+      "default": 5000,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "customMax": {
+      "type": "integer",
+      "default": 100000,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "validityMonths": {
+      "type": "integer",
+      "default": 12,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "templates": {
+      "type": "component",
+      "component": "vouchers.template",
+      "repeatable": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    }
+  }
+}

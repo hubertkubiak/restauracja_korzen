@@ -9,7 +9,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "nx run-many -t dev --parallel=3 --output-style=stream",
+    "dev": "concurrently -k -n app,cms -c green,magenta \"nx run-many -t dev --parallel=3 --output-style=stream\" \"npm --prefix apps/cms run dev\"",
     "build": "nx run-many -t build",
     "test": "nx run-many -t test",
     "lint": "nx run-many -t lint",
@@ -19,7 +19,10 @@
     "setup": "prisma migrate deploy && prisma generate && prisma db seed",
     "seed": "prisma db seed",
     "db:migrate": "prisma migrate dev",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "seed:cms": "tsx --tsconfig apps/api/tsconfig.json apps/api/scripts/export-cms-seed.ts && npm --prefix apps/cms run seed",
+    "cms:install": "npm --prefix apps/cms install",
+    "dev:cms": "npm --prefix apps/cms run dev"
   },
   "devDependencies": {
     "@date-fns/tz": "^1.5.0",
@@ -27,6 +30,7 @@
     "@nx/eslint-plugin": "^24.1.1",
     "@types/node": "^24.19.4",
     "@vitest/coverage-v8": "^5.1.2",
+    "concurrently": "^10.1.0",
     "date-fns": "^4.4.0",
     "eslint": "^9.39.5",
     "globals": "^17.15.0",

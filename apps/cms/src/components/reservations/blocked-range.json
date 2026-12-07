@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_reservations_blocked_range",
+  "info": {
+    "displayName": "Blokada"
+  },
+  "options": {},
+  "attributes": {
+    "from": {
+      "type": "datetime"
+    },
+    "to": {
+      "type": "datetime"
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

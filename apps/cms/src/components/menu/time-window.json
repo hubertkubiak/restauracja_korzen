@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_menu_time_window",
+  "info": {
+    "displayName": "Okno czasowe"
+  },
+  "options": {},
+  "attributes": {
+    "days": {
+      "type": "json"
+    },
+    "from": {
+      "type": "string"
+    },
+    "to": {
+      "type": "string"
+    }
+  }
+}

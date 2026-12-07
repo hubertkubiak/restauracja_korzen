@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_blocks_suppliers",
+  "info": {
+    "displayName": "Dostawcy"
+  },
+  "options": {},
+  "attributes": {
+    "items": {
+      "type": "component",
+      "component": "blocks.supplier",
+      "repeatable": true
+    }
+  }
+}

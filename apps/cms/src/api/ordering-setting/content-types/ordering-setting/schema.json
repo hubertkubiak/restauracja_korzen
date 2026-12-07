@@ -1,0 +1,67 @@
+{
+  "kind": "singleType",
+  "collectionName": "ordering_setting",
+  "info": {
+    "singularName": "ordering-setting",
+    "pluralName": "ordering-settings",
+    "displayName": "Ustawienia zamówień"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "asapPickupMin": {
+      "type": "integer",
+      "default": 30,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "asapDeliveryMin": {
+      "type": "integer",
+      "default": 50,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "maxOrdersPerSlot": {
+      "type": "integer",
+      "default": 6,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "packagingRule": {
+      "type": "json",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "tipPresets": {
+      "type": "json",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "deliveryZones": {
+      "type": "component",
+      "component": "ordering.delivery-zone",
+      "repeatable": true
+    }
+  }
+}

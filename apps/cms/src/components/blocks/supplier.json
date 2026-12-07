@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_blocks_supplier",
+  "info": {
+    "displayName": "Dostawca"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "place": {
+      "type": "string"
+    },
+    "what": {
+      "type": "string"
+    }
+  }
+}

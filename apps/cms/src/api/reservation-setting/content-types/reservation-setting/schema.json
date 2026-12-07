@@ -1,0 +1,69 @@
+{
+  "kind": "singleType",
+  "collectionName": "reservation_setting",
+  "info": {
+    "singularName": "reservation-setting",
+    "pluralName": "reservation-settings",
+    "displayName": "Ustawienia rezerwacji"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "slotCapacity": {
+      "type": "integer",
+      "default": 16,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "windowCapacity": {
+      "type": "integer",
+      "default": 40,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "windowMinutes": {
+      "type": "integer",
+      "default": 120,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "maxPartySize": {
+      "type": "integer",
+      "default": 8,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "daysAhead": {
+      "type": "integer",
+      "default": 30,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "blockedRanges": {
+      "type": "component",
+      "component": "reservations.blocked-range",
+      "repeatable": true
+    }
+  }
+}

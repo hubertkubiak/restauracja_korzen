@@ -1,0 +1,34 @@
+{
+  "kind": "singleType",
+  "collectionName": "opening_hour",
+  "info": {
+    "singularName": "opening-hour",
+    "pluralName": "opening-hours",
+    "displayName": "Godziny otwarcia"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "weekly": {
+      "type": "component",
+      "component": "hours.weekly",
+      "repeatable": true
+    },
+    "exceptions": {
+      "type": "component",
+      "component": "hours.exception",
+      "repeatable": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    }
+  }
+}

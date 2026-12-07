@@ -1,0 +1,2784 @@
+{
+  "categories": [
+    {
+      "pl": {
+        "name": "Lunch",
+        "slug": "lunch",
+        "order": 1,
+        "visible": true,
+        "channel": "both",
+        "hot": true,
+        "availability": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "from": "12:00",
+            "to": "16:00"
+          }
+        ]
+      },
+      "en": {
+        "name": "Lunch",
+        "slug": "lunch",
+        "order": 1,
+        "visible": true,
+        "channel": "both",
+        "hot": true,
+        "availability": [
+          {
+            "days": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "from": "12:00",
+            "to": "16:00"
+          }
+        ]
+      }
+    },
+    {
+      "pl": {
+        "name": "Na start",
+        "slug": "na-start",
+        "order": 2,
+        "visible": true,
+        "channel": "both",
+        "hot": false,
+        "availability": []
+      },
+      "en": {
+        "name": "Starters",
+        "slug": "na-start",
+        "order": 2,
+        "visible": true,
+        "channel": "both",
+        "hot": false,
+        "availability": []
+      }
+    },
+    {
+      "pl": {
+        "name": "Zupy",
+        "slug": "zupy",
+        "order": 3,
+        "visible": true,
+        "channel": "both",
+        "hot": true,
+        "availability": []
+      },
+      "en": {
+        "name": "Soups",
+        "slug": "zupy",
+        "order": 3,
+        "visible": true,
+        "channel": "both",
+        "hot": true,
+        "availability": []
+      }
+    },
+    {
+      "pl": {
+        "name": "Dania główne",
+        "slug": "dania-glowne",
+        "order": 4,
+        "visible": true,
+        "channel": "both",
+        "hot": true,
+        "availability": []
+      },
+      "en": {
+        "name": "Mains",
+        "slug": "dania-glowne",
+        "order": 4,
+        "visible": true,
+        "channel": "both",
+        "hot": true,
+        "availability": []
+      }
+    },
+    {
+      "pl": {
+        "name": "Brunch",
+        "slug": "brunch",
+        "order": 5,
+        "visible": true,
+        "channel": "both",
+        "hot": true,
+        "availability": [
+          {
+            "days": [
+              6
+            ],
+            "from": "12:00",
+            "to": "15:00"
+          },
+          {
+            "days": [
+              7
+            ],
+            "from": "10:00",
+            "to": "15:00"
+          }
+        ]
+      },
+      "en": {
+        "name": "Brunch",
+        "slug": "brunch",
+        "order": 5,
+        "visible": true,
+        "channel": "both",
+        "hot": true,
+        "availability": [
+          {
+            "days": [
+              6
+            ],
+            "from": "12:00",
+            "to": "15:00"
+          },
+          {
+            "days": [
+              7
+            ],
+            "from": "10:00",
+            "to": "15:00"
+          }
+        ]
+      }
+    },
+    {
+      "pl": {
+        "name": "Desery",
+        "slug": "desery",
+        "order": 6,
+        "visible": true,
+        "channel": "both",
+        "hot": false,
+        "availability": []
+      },
+      "en": {
+        "name": "Desserts",
+        "slug": "desery",
+        "order": 6,
+        "visible": true,
+        "channel": "both",
+        "hot": false,
+        "availability": []
+      }
+    },
+    {
+      "pl": {
+        "name": "Napoje",
+        "slug": "napoje",
+        "order": 7,
+        "visible": true,
+        "channel": "both",
+        "hot": false,
+        "availability": []
+      },
+      "en": {
+        "name": "Drinks",
+        "slug": "napoje",
+        "order": 7,
+        "visible": true,
+        "channel": "both",
+        "hot": false,
+        "availability": []
+      }
+    }
+  ],
+  "items": [
+    {
+      "category": "lunch",
+      "pl": {
+        "name": "Zestaw dnia",
+        "slug": "zestaw-dnia",
+        "description": "Zupa i danie główne z dzisiejszej karty lunchowej. Codziennie inny zestaw — sprawdź „Lunch dnia”.",
+        "price": 3900,
+        "portion": "300 ml + 350 g",
+        "tags": [
+          "seasonal"
+        ],
+        "allergens": [
+          "gluten",
+          "celery"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Set lunch of the day",
+        "slug": "zestaw-dnia",
+        "description": "Soup and a main course from today's lunch card. Different every day — see “Lunch of the day”.",
+        "price": 3900,
+        "portion": "300 ml + 350 g",
+        "tags": [
+          "seasonal"
+        ],
+        "allergens": [
+          "gluten",
+          "celery"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "na-start",
+      "pl": {
+        "name": "Hummus z pieczonej dyni, dukkah, zakwas",
+        "slug": "hummus-z-dyni",
+        "description": "Kremowy hummus z ciecierzycy i pieczonej dyni hokkaido, posypany dukkah z orzechami laskowymi. Podajemy z grzanką z naszego zakwasu.",
+        "price": 2900,
+        "portion": "220 g",
+        "tags": [
+          "contains_nuts",
+          "seasonal"
+        ],
+        "allergens": [
+          "gluten",
+          "sesame",
+          "nuts"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Roasted pumpkin hummus, dukkah, sourdough",
+        "slug": "hummus-z-dyni",
+        "description": "Creamy chickpea and roasted hokkaido pumpkin hummus topped with hazelnut dukkah. Served with toasted house sourdough.",
+        "price": 2900,
+        "portion": "220 g",
+        "tags": [
+          "contains_nuts",
+          "seasonal"
+        ],
+        "allergens": [
+          "gluten",
+          "sesame",
+          "nuts"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "na-start",
+      "pl": {
+        "name": "Tatar z buraka, kapary, żółtko z nerkowców",
+        "slug": "tatar-z-buraka",
+        "description": "Pieczony burak siekany na ostro z kaparami, ogórkiem kiszonym i szalotką, z kremowym „żółtkiem” z nerkowców i kurkumy.",
+        "price": 3400,
+        "portion": "180 g",
+        "tags": [
+          "gluten_free",
+          "contains_nuts",
+          "soy_free"
+        ],
+        "allergens": [
+          "nuts",
+          "mustard",
+          "sulphites"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Beetroot tartare, capers, cashew “yolk”",
+        "slug": "tatar-z-buraka",
+        "description": "Roasted beetroot chopped with capers, pickled cucumber and shallot, finished with a creamy cashew-turmeric “yolk”.",
+        "price": 3400,
+        "portion": "180 g",
+        "tags": [
+          "gluten_free",
+          "contains_nuts",
+          "soy_free"
+        ],
+        "allergens": [
+          "nuts",
+          "mustard",
+          "sulphites"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "na-start",
+      "pl": {
+        "name": "Pierogi z kapustą kiszoną i grzybami (6 szt.)",
+        "slug": "pierogi-z-kapusta",
+        "description": "Ręcznie lepione pierogi z kiszoną kapustą i suszonymi borowikami, z cebulką karmelizowaną na oleju lnianym.",
+        "price": 3200,
+        "portion": "6 szt. / 270 g",
+        "tags": [
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Sauerkraut & mushroom pierogi (6 pcs)",
+        "slug": "pierogi-z-kapusta",
+        "description": "Hand-made dumplings filled with sauerkraut and dried porcini, topped with onions caramelised in linseed oil.",
+        "price": 3200,
+        "portion": "6 szt. / 270 g",
+        "tags": [
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "na-start",
+      "pl": {
+        "name": "Pieczywo na zakwasie z masłem miso",
+        "slug": "pieczywo-na-zakwasie",
+        "description": "Dwie kromki żytnio-pszennego chleba z naszej piekarni i roślinne masło z białym miso.",
+        "price": 1400,
+        "portion": "120 g",
+        "tags": [],
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Sourdough bread with miso butter",
+        "slug": "pieczywo-na-zakwasie",
+        "description": "Two slices of rye-wheat sourdough from our bakery with plant butter and white miso.",
+        "price": 1400,
+        "portion": "120 g",
+        "tags": [],
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "na-start",
+      "pl": {
+        "name": "Kimchi domowe",
+        "slug": "kimchi-domowe",
+        "description": "Kapusta pekińska fermentowana przez trzy tygodnie z gochugaru, imbirem i rzodkwią — bez sosu rybnego.",
+        "price": 1200,
+        "portion": "120 g",
+        "tags": [
+          "gluten_free",
+          "spicy",
+          "soy_free"
+        ],
+        "allergens": [],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "House kimchi",
+        "slug": "kimchi-domowe",
+        "description": "Napa cabbage fermented for three weeks with gochugaru, ginger and radish — no fish sauce.",
+        "price": 1200,
+        "portion": "120 g",
+        "tags": [
+          "gluten_free",
+          "spicy",
+          "soy_free"
+        ],
+        "allergens": [],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "zupy",
+      "pl": {
+        "name": "Żurek na zakwasie z wędzonym tofu",
+        "slug": "zurek-na-zakwasie",
+        "description": "Klasyczny żurek na własnym zakwasie żytnim, z majerankiem, ziemniakami i wędzonym tofu zamiast kiełbasy.",
+        "price": 2400,
+        "portion": "350 ml",
+        "tags": [],
+        "allergens": [
+          "gluten",
+          "soy",
+          "celery",
+          "mustard"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Sour rye soup with smoked tofu",
+        "slug": "zurek-na-zakwasie",
+        "description": "Classic Polish sour rye soup on our own starter, with marjoram, potatoes and smoked tofu instead of sausage.",
+        "price": 2400,
+        "portion": "350 ml",
+        "tags": [],
+        "allergens": [
+          "gluten",
+          "soy",
+          "celery",
+          "mustard"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "zupy",
+      "pl": {
+        "name": "Krem z pieczonej papryki, mleko kokosowe",
+        "slug": "krem-z-papryki",
+        "description": "Aksamitny krem z pieczonej czerwonej papryki z mlekiem kokosowym, wędzoną papryką i prażonymi pestkami dyni.",
+        "price": 2200,
+        "portion": "350 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free"
+        ],
+        "allergens": [
+          "celery"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Roasted pepper soup, coconut milk",
+        "slug": "krem-z-papryki",
+        "description": "Velvety roasted red pepper soup with coconut milk, smoked paprika and toasted pumpkin seeds.",
+        "price": 2200,
+        "portion": "350 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free"
+        ],
+        "allergens": [
+          "celery"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "zupy",
+      "pl": {
+        "name": "Barszcz czerwony z uszkami grzybowymi",
+        "slug": "barszcz-z-uszkami",
+        "description": "Barszcz na zakwasie buraczanym z 8 uszkami z leśnymi grzybami.",
+        "price": 2300,
+        "portion": "300 ml",
+        "tags": [
+          "seasonal",
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten",
+          "celery"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Clear beetroot soup with mushroom dumplings",
+        "slug": "barszcz-z-uszkami",
+        "description": "Fermented beetroot broth with eight wild mushroom dumplings.",
+        "price": 2300,
+        "portion": "300 ml",
+        "tags": [
+          "seasonal",
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten",
+          "celery"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "dania-glowne",
+      "pl": {
+        "name": "Burger „Korzeń”",
+        "slug": "burger-korzen",
+        "description": "Kotlet z czarnej fasoli i buraka, wędzony majonez, pikle z ogórka, rukola, bułka na zakwasie.",
+        "price": 4400,
+        "portion": "380 g",
+        "tags": [],
+        "allergens": [
+          "gluten",
+          "soy",
+          "mustard",
+          "sesame"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": [
+          {
+            "key": "dodatki",
+            "name": "Dodatki",
+            "type": "multiple",
+            "required": false,
+            "min": 0,
+            "max": 3,
+            "options": [
+              {
+                "key": "frytki-z-batatow",
+                "name": "Frytki z batatów",
+                "priceDelta": 1200
+              },
+              {
+                "key": "weganski-ser",
+                "name": "Wegański ser",
+                "priceDelta": 600
+              },
+              {
+                "key": "jalapeno",
+                "name": "Jalapeño",
+                "priceDelta": 300
+              }
+            ]
+          },
+          {
+            "key": "bez",
+            "name": "Bez",
+            "type": "multiple",
+            "required": false,
+            "min": 0,
+            "max": 2,
+            "options": [
+              {
+                "key": "bez-cebuli",
+                "name": "Bez cebuli",
+                "priceDelta": 0
+              },
+              {
+                "key": "bez-sosu",
+                "name": "Bez sosu",
+                "priceDelta": 0
+              }
+            ]
+          }
+        ]
+      },
+      "en": {
+        "name": "“Korzeń” burger",
+        "slug": "burger-korzen",
+        "description": "Black bean and beetroot patty, smoked mayo, cucumber pickles, rocket, sourdough bun.",
+        "price": 4400,
+        "portion": "380 g",
+        "tags": [],
+        "allergens": [
+          "gluten",
+          "soy",
+          "mustard",
+          "sesame"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": [
+          {
+            "key": "dodatki",
+            "name": "Extras",
+            "type": "multiple",
+            "required": false,
+            "min": 0,
+            "max": 3,
+            "options": [
+              {
+                "key": "frytki-z-batatow",
+                "name": "Sweet potato fries",
+                "priceDelta": 1200
+              },
+              {
+                "key": "weganski-ser",
+                "name": "Vegan cheese",
+                "priceDelta": 600
+              },
+              {
+                "key": "jalapeno",
+                "name": "Jalapeño",
+                "priceDelta": 300
+              }
+            ]
+          },
+          {
+            "key": "bez",
+            "name": "Without",
+            "type": "multiple",
+            "required": false,
+            "min": 0,
+            "max": 2,
+            "options": [
+              {
+                "key": "bez-cebuli",
+                "name": "No onion",
+                "priceDelta": 0
+              },
+              {
+                "key": "bez-sosu",
+                "name": "No sauce",
+                "priceDelta": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "category": "dania-glowne",
+      "pl": {
+        "name": "Bowl z kimchi, tempeh, ryż jaśminowy",
+        "slug": "bowl-z-kimchi",
+        "description": "Ryż jaśminowy, nasze kimchi, marynowane warzywa, edamame, sos gochujang i wybrane białko.",
+        "price": 4200,
+        "portion": "450 g",
+        "tags": [
+          "spicy"
+        ],
+        "allergens": [
+          "soy",
+          "sesame",
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": [
+          {
+            "key": "bialko",
+            "name": "Białko",
+            "type": "single",
+            "required": true,
+            "min": 1,
+            "max": 1,
+            "options": [
+              {
+                "key": "tempeh",
+                "name": "Tempeh",
+                "priceDelta": 0
+              },
+              {
+                "key": "tofu-wedzone",
+                "name": "Tofu wędzone",
+                "priceDelta": 0
+              },
+              {
+                "key": "ciecierzyca",
+                "name": "Ciecierzyca",
+                "priceDelta": 0
+              }
+            ]
+          }
+        ]
+      },
+      "en": {
+        "name": "Kimchi bowl, tempeh, jasmine rice",
+        "slug": "bowl-z-kimchi",
+        "description": "Jasmine rice, house kimchi, pickled vegetables, edamame, gochujang sauce and your protein of choice.",
+        "price": 4200,
+        "portion": "450 g",
+        "tags": [
+          "spicy"
+        ],
+        "allergens": [
+          "soy",
+          "sesame",
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": [
+          {
+            "key": "bialko",
+            "name": "Protein",
+            "type": "single",
+            "required": true,
+            "min": 1,
+            "max": 1,
+            "options": [
+              {
+                "key": "tempeh",
+                "name": "Tempeh",
+                "priceDelta": 0
+              },
+              {
+                "key": "tofu-wedzone",
+                "name": "Smoked tofu",
+                "priceDelta": 0
+              },
+              {
+                "key": "ciecierzyca",
+                "name": "Chickpeas",
+                "priceDelta": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "category": "dania-glowne",
+      "pl": {
+        "name": "Gnocchi z dyni, szałwia, orzechy laskowe",
+        "slug": "gnocchi-z-dyni",
+        "description": "Domowe gnocchi z pieczonej dyni na brązowym maśle roślinnym z chrupiącą szałwią i prażonymi orzechami laskowymi.",
+        "price": 4600,
+        "portion": "320 g",
+        "tags": [
+          "contains_nuts",
+          "seasonal",
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten",
+          "nuts"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Pumpkin gnocchi, sage, hazelnuts",
+        "slug": "gnocchi-z-dyni",
+        "description": "House pumpkin gnocchi in brown plant butter with crispy sage and toasted hazelnuts.",
+        "price": 4600,
+        "portion": "320 g",
+        "tags": [
+          "contains_nuts",
+          "seasonal",
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten",
+          "nuts"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "dania-glowne",
+      "pl": {
+        "name": "Kotlet z boczniaków, puree, mizeria",
+        "slug": "kotlet-z-boczniakow",
+        "description": "Chrupiący kotlet z boczniaków w panko, puree ziemniaczane z koperkiem i mizeria na jogurcie owsianym.",
+        "price": 4500,
+        "portion": "420 g",
+        "tags": [
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten",
+          "mustard"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Oyster mushroom cutlet, mash, cucumber salad",
+        "slug": "kotlet-z-boczniakow",
+        "description": "Crispy panko-coated oyster mushroom cutlet, dill mash and cucumber salad with oat yoghurt.",
+        "price": 4500,
+        "portion": "420 g",
+        "tags": [
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten",
+          "mustard"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "dania-glowne",
+      "pl": {
+        "name": "Curry z ciecierzycy i szpinaku",
+        "slug": "curry-z-ciecierzycy",
+        "description": "Rozgrzewające curry z ciecierzycą, szpinakiem i mlekiem kokosowym, podawane z ryżem basmati i kolendrą.",
+        "price": 4100,
+        "portion": "420 g",
+        "tags": [
+          "gluten_free",
+          "spicy",
+          "soy_free"
+        ],
+        "allergens": [
+          "celery",
+          "mustard"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Chickpea & spinach curry",
+        "slug": "curry-z-ciecierzycy",
+        "description": "Warming chickpea, spinach and coconut curry served with basmati rice and coriander.",
+        "price": 4100,
+        "portion": "420 g",
+        "tags": [
+          "gluten_free",
+          "spicy",
+          "soy_free"
+        ],
+        "allergens": [
+          "celery",
+          "mustard"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "dania-glowne",
+      "pl": {
+        "name": "Placki ziemniaczane z gulaszem grzybowym",
+        "slug": "placki-z-gulaszem",
+        "description": "Trzy chrupiące placki ziemniaczane z gulaszem z pieczarek i boczniaków na słodkiej papryce.",
+        "price": 4300,
+        "portion": "400 g",
+        "tags": [
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten",
+          "celery"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Potato pancakes with mushroom goulash",
+        "slug": "placki-z-gulaszem",
+        "description": "Three crispy potato pancakes with a paprika goulash of button and oyster mushrooms.",
+        "price": 4300,
+        "portion": "400 g",
+        "tags": [
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten",
+          "celery"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "dania-glowne",
+      "pl": {
+        "name": "Pęczotto z burakiem i chrzanem",
+        "slug": "peczotto-z-burakiem",
+        "description": "Kasza pęczak gotowana jak risotto na bulionie warzywnym, z pieczonym burakiem, chrzanem i natką.",
+        "price": 4200,
+        "portion": "380 g",
+        "tags": [
+          "seasonal",
+          "new"
+        ],
+        "allergens": [
+          "gluten",
+          "celery",
+          "sulphites"
+        ],
+        "itemStatus": "unavailable",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Pearl barley “risotto” with beetroot & horseradish",
+        "slug": "peczotto-z-burakiem",
+        "description": "Pearl barley cooked risotto-style in vegetable stock with roasted beetroot, horseradish and parsley.",
+        "price": 4200,
+        "portion": "380 g",
+        "tags": [
+          "seasonal",
+          "new"
+        ],
+        "allergens": [
+          "gluten",
+          "celery",
+          "sulphites"
+        ],
+        "itemStatus": "unavailable",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "brunch",
+      "pl": {
+        "name": "Szakszuka z tofu",
+        "slug": "szakszuka-z-tofu",
+        "description": "Pikantny sos pomidorowy z papryką i kuminem, jedwabiste tofu, zioła i pieczywo na zakwasie.",
+        "price": 3600,
+        "portion": "400 g",
+        "tags": [
+          "spicy"
+        ],
+        "allergens": [
+          "soy",
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Tofu shakshuka",
+        "slug": "szakszuka-z-tofu",
+        "description": "Spicy tomato and pepper sauce with cumin, silken tofu, herbs and sourdough.",
+        "price": 3600,
+        "portion": "400 g",
+        "tags": [
+          "spicy"
+        ],
+        "allergens": [
+          "soy",
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "brunch",
+      "pl": {
+        "name": "Pancakes z jagodami i syropem klonowym",
+        "slug": "pancakes-z-jagodami",
+        "description": "Puszyste pancakes na maślance owsianej z jagodami i prawdziwym syropem klonowym.",
+        "price": 3200,
+        "portion": "300 g",
+        "tags": [
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": [
+          {
+            "key": "extra",
+            "name": "Dodatki",
+            "type": "multiple",
+            "required": false,
+            "min": 0,
+            "max": 2,
+            "options": [
+              {
+                "key": "maslo-orzechowe",
+                "name": "Masło orzechowe",
+                "priceDelta": 400
+              },
+              {
+                "key": "owoce",
+                "name": "Świeże owoce",
+                "priceDelta": 500
+              }
+            ]
+          }
+        ]
+      },
+      "en": {
+        "name": "Blueberry pancakes with maple syrup",
+        "slug": "pancakes-z-jagodami",
+        "description": "Fluffy oat-buttermilk pancakes with blueberries and real maple syrup.",
+        "price": 3200,
+        "portion": "300 g",
+        "tags": [
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": [
+          {
+            "key": "extra",
+            "name": "Extras",
+            "type": "multiple",
+            "required": false,
+            "min": 0,
+            "max": 2,
+            "options": [
+              {
+                "key": "maslo-orzechowe",
+                "name": "Peanut butter",
+                "priceDelta": 400
+              },
+              {
+                "key": "owoce",
+                "name": "Fresh fruit",
+                "priceDelta": 500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "category": "brunch",
+      "pl": {
+        "name": "Kanapka z „łososiem” z marchwi",
+        "slug": "kanapka-z-losiem-z-marchwi",
+        "description": "Marchew wędzona i marynowana jak łosoś, serek z nerkowców, kapary i koperek na chlebie żytnim.",
+        "price": 3400,
+        "portion": "260 g",
+        "tags": [
+          "contains_nuts"
+        ],
+        "allergens": [
+          "gluten",
+          "nuts"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Carrot “lox” sandwich",
+        "slug": "kanapka-z-losiem-z-marchwi",
+        "description": "Smoked and cured carrot “lox”, cashew cream cheese, capers and dill on rye.",
+        "price": 3400,
+        "portion": "260 g",
+        "tags": [
+          "contains_nuts"
+        ],
+        "allergens": [
+          "gluten",
+          "nuts"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "brunch",
+      "pl": {
+        "name": "Owsianka z pieczonym jabłkiem",
+        "slug": "owsianka-z-jablkiem",
+        "description": "Owsianka na mleku owsianym z pieczonym jabłkiem z Grójca, cynamonem i prażonymi pestkami.",
+        "price": 2600,
+        "portion": "350 g",
+        "tags": [
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Porridge with baked apple",
+        "slug": "owsianka-z-jablkiem",
+        "description": "Oat milk porridge with a baked Grójec apple, cinnamon and toasted seeds.",
+        "price": 2600,
+        "portion": "350 g",
+        "tags": [
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "desery",
+      "pl": {
+        "name": "Sernik z nerkowców",
+        "slug": "sernik-z-nerkowcow",
+        "description": "Kremowy sernik na zimno z nerkowców na spodzie z daktyli i orzechów, z sosem z czarnej porzeczki.",
+        "price": 2400,
+        "portion": "140 g",
+        "tags": [
+          "gluten_free",
+          "contains_nuts",
+          "soy_free"
+        ],
+        "allergens": [
+          "nuts"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Cashew cheesecake",
+        "slug": "sernik-z-nerkowcow",
+        "description": "Creamy no-bake cashew cheesecake on a date and nut base with blackcurrant coulis.",
+        "price": 2400,
+        "portion": "140 g",
+        "tags": [
+          "gluten_free",
+          "contains_nuts",
+          "soy_free"
+        ],
+        "allergens": [
+          "nuts"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": true,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "desery",
+      "pl": {
+        "name": "Mus czekoladowy z aquafaby",
+        "slug": "mus-czekoladowy",
+        "description": "Lekki mus z gorzkiej czekolady 70% na pianie z aquafaby, z solą morską i oliwą.",
+        "price": 2200,
+        "portion": "120 g",
+        "tags": [
+          "gluten_free"
+        ],
+        "allergens": [
+          "soy"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Aquafaba chocolate mousse",
+        "slug": "mus-czekoladowy",
+        "description": "Light 70% dark chocolate mousse whipped with aquafaba, sea salt and olive oil.",
+        "price": 2200,
+        "portion": "120 g",
+        "tags": [
+          "gluten_free"
+        ],
+        "allergens": [
+          "soy"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "desery",
+      "pl": {
+        "name": "Szarlotka na ciepło z lodami owsianymi",
+        "slug": "szarlotka-na-cieplo",
+        "description": "Kruche ciasto, dużo jabłek i cynamonu, podawana na ciepło z gałką lodów owsianych.",
+        "price": 2500,
+        "portion": "200 g",
+        "tags": [
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Warm apple pie with oat ice cream",
+        "slug": "szarlotka-na-cieplo",
+        "description": "Shortcrust, lots of apples and cinnamon, served warm with a scoop of oat ice cream.",
+        "price": 2500,
+        "portion": "200 g",
+        "tags": [
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "desery",
+      "pl": {
+        "name": "Lody owsiane (2 gałki)",
+        "slug": "lody-owsiane",
+        "description": "Wanilia z Madagaskaru i słony karmel — robione na miejscu.",
+        "price": 1600,
+        "portion": "2 × 60 g",
+        "tags": [
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Oat ice cream (2 scoops)",
+        "slug": "lody-owsiane",
+        "description": "Madagascar vanilla and salted caramel — made in house.",
+        "price": 1600,
+        "portion": "2 × 60 g",
+        "tags": [
+          "soy_free"
+        ],
+        "allergens": [
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "napoje",
+      "pl": {
+        "name": "Kombucha własna",
+        "slug": "kombucha-wlasna",
+        "description": "Fermentowana herbata z naszej piwniczki — imbirowa albo hibiskusowa.",
+        "price": 1600,
+        "portion": "330 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free"
+        ],
+        "allergens": [],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": [
+          {
+            "key": "smak",
+            "name": "Smak",
+            "type": "single",
+            "required": true,
+            "min": 1,
+            "max": 1,
+            "options": [
+              {
+                "key": "imbir",
+                "name": "Imbir",
+                "priceDelta": 0
+              },
+              {
+                "key": "hibiskus",
+                "name": "Hibiskus",
+                "priceDelta": 0
+              }
+            ]
+          }
+        ]
+      },
+      "en": {
+        "name": "House kombucha",
+        "slug": "kombucha-wlasna",
+        "description": "Fermented tea from our cellar — ginger or hibiscus.",
+        "price": 1600,
+        "portion": "330 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free"
+        ],
+        "allergens": [],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": [
+          {
+            "key": "smak",
+            "name": "Flavour",
+            "type": "single",
+            "required": true,
+            "min": 1,
+            "max": 1,
+            "options": [
+              {
+                "key": "imbir",
+                "name": "Ginger",
+                "priceDelta": 0
+              },
+              {
+                "key": "hibiskus",
+                "name": "Hibiscus",
+                "priceDelta": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "category": "napoje",
+      "pl": {
+        "name": "Lemoniada sezonowa",
+        "slug": "lemoniada-sezonowa",
+        "description": "Teraz: pigwa, rozmaryn i syrop z agawy.",
+        "price": 1500,
+        "portion": "400 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free",
+          "seasonal"
+        ],
+        "allergens": [],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Seasonal lemonade",
+        "slug": "lemoniada-sezonowa",
+        "description": "Now: quince, rosemary and agave syrup.",
+        "price": 1500,
+        "portion": "400 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free",
+          "seasonal"
+        ],
+        "allergens": [],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "napoje",
+      "pl": {
+        "name": "Espresso",
+        "slug": "espresso",
+        "description": "Single origin z palarni na Pradze.",
+        "price": 1000,
+        "portion": "30 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free"
+        ],
+        "allergens": [],
+        "itemStatus": "visible",
+        "channel": "dine_in",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Espresso",
+        "slug": "espresso",
+        "description": "Single origin from a Praga roastery.",
+        "price": 1000,
+        "portion": "30 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free"
+        ],
+        "allergens": [],
+        "itemStatus": "visible",
+        "channel": "dine_in",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "napoje",
+      "pl": {
+        "name": "Flat white na owsianym",
+        "slug": "flat-white",
+        "description": "Podwójne espresso z mlekiem roślinnym.",
+        "price": 1600,
+        "portion": "200 ml",
+        "tags": [],
+        "allergens": [
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "dine_in",
+        "featured": false,
+        "optionGroups": [
+          {
+            "key": "mleko",
+            "name": "Mleko",
+            "type": "single",
+            "required": true,
+            "min": 1,
+            "max": 1,
+            "options": [
+              {
+                "key": "owsiane",
+                "name": "Owsiane",
+                "priceDelta": 0
+              },
+              {
+                "key": "sojowe",
+                "name": "Sojowe",
+                "priceDelta": 0
+              },
+              {
+                "key": "migdalowe",
+                "name": "Migdałowe",
+                "priceDelta": 200
+              }
+            ]
+          }
+        ]
+      },
+      "en": {
+        "name": "Oat flat white",
+        "slug": "flat-white",
+        "description": "Double espresso with plant milk.",
+        "price": 1600,
+        "portion": "200 ml",
+        "tags": [],
+        "allergens": [
+          "gluten"
+        ],
+        "itemStatus": "visible",
+        "channel": "dine_in",
+        "featured": false,
+        "optionGroups": [
+          {
+            "key": "mleko",
+            "name": "Milk",
+            "type": "single",
+            "required": true,
+            "min": 1,
+            "max": 1,
+            "options": [
+              {
+                "key": "owsiane",
+                "name": "Oat",
+                "priceDelta": 0
+              },
+              {
+                "key": "sojowe",
+                "name": "Soy",
+                "priceDelta": 0
+              },
+              {
+                "key": "migdalowe",
+                "name": "Almond",
+                "priceDelta": 200
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "category": "napoje",
+      "pl": {
+        "name": "Herbata liściasta",
+        "slug": "herbata-lisciasta",
+        "description": "Czarna, zielona albo napar z suszu z naszego ogrodu.",
+        "price": 1200,
+        "portion": "400 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free"
+        ],
+        "allergens": [],
+        "itemStatus": "visible",
+        "channel": "dine_in",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Loose-leaf tea",
+        "slug": "herbata-lisciasta",
+        "description": "Black, green or an infusion from our garden.",
+        "price": 1200,
+        "portion": "400 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free"
+        ],
+        "allergens": [],
+        "itemStatus": "visible",
+        "channel": "dine_in",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "napoje",
+      "pl": {
+        "name": "Wino naturalne białe (kieliszek)",
+        "slug": "wino-biale-kieliszek",
+        "description": "Solaris z małej winnicy nad Wisłą. Zapytaj obsługę o aktualne butelki.",
+        "price": 2800,
+        "portion": "150 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free"
+        ],
+        "allergens": [
+          "sulphites"
+        ],
+        "itemStatus": "visible",
+        "channel": "dine_in",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Natural white wine (glass)",
+        "slug": "wino-biale-kieliszek",
+        "description": "Solaris from a small Vistula vineyard.",
+        "price": 2800,
+        "portion": "150 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free"
+        ],
+        "allergens": [
+          "sulphites"
+        ],
+        "itemStatus": "visible",
+        "channel": "dine_in",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "napoje",
+      "pl": {
+        "name": "Wino pomarańczowe (kieliszek)",
+        "slug": "wino-pomaranczowe-kieliszek",
+        "description": "Maceracja na skórkach, 3 tygodnie. Dla odważnych.",
+        "price": 3600,
+        "portion": "150 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free"
+        ],
+        "allergens": [
+          "sulphites"
+        ],
+        "itemStatus": "visible",
+        "channel": "dine_in",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Orange wine (glass)",
+        "slug": "wino-pomaranczowe-kieliszek",
+        "description": "Skin contact for 3 weeks. For the curious.",
+        "price": 3600,
+        "portion": "150 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free"
+        ],
+        "allergens": [
+          "sulphites"
+        ],
+        "itemStatus": "visible",
+        "channel": "dine_in",
+        "featured": false,
+        "optionGroups": []
+      }
+    },
+    {
+      "category": "napoje",
+      "pl": {
+        "name": "Woda filtrowana z miętą",
+        "slug": "woda-z-mieta",
+        "description": "Karafka 0,5 l. Bez plastiku.",
+        "price": 600,
+        "portion": "500 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free"
+        ],
+        "allergens": [],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      },
+      "en": {
+        "name": "Filtered water with mint",
+        "slug": "woda-z-mieta",
+        "description": "0.5 l carafe. No plastic.",
+        "price": 600,
+        "portion": "500 ml",
+        "tags": [
+          "gluten_free",
+          "soy_free"
+        ],
+        "allergens": [],
+        "itemStatus": "visible",
+        "channel": "both",
+        "featured": false,
+        "optionGroups": []
+      }
+    }
+  ],
+  "lunches": [
+    {
+      "pl": {
+        "date": "2026-12-07",
+        "soup": "Krupnik z kaszą jęczmienną",
+        "main": "Gołąbki z kaszą gryczaną w sosie pomidorowym",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      },
+      "en": {
+        "date": "2026-12-07",
+        "soup": "Barley soup",
+        "main": "Buckwheat cabbage rolls in tomato sauce",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      }
+    },
+    {
+      "pl": {
+        "date": "2026-12-08",
+        "soup": "Pomidorowa z ryżem",
+        "main": "Kotlet z kalafiora, kopytka, surówka z kapusty",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      },
+      "en": {
+        "date": "2026-12-08",
+        "soup": "Tomato soup with rice",
+        "main": "Cauliflower cutlet, potato dumplings, slaw",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      }
+    },
+    {
+      "pl": {
+        "date": "2026-12-09",
+        "soup": "Ogórkowa",
+        "main": "Dal z soczewicy, ryż, chutney z mango",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      },
+      "en": {
+        "date": "2026-12-09",
+        "soup": "Pickled cucumber soup",
+        "main": "Lentil dal, rice, mango chutney",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      }
+    },
+    {
+      "pl": {
+        "date": "2026-12-10",
+        "soup": "Grochówka z wędzoną papryką",
+        "main": "Leniwe z masłem i bułką tartą",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      },
+      "en": {
+        "date": "2026-12-10",
+        "soup": "Split pea soup with smoked paprika",
+        "main": "Lazy dumplings with butter and breadcrumbs",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      }
+    },
+    {
+      "pl": {
+        "date": "2026-12-11",
+        "soup": "Zupa z soczewicy i dyni",
+        "main": "Pierogi ruskie z cebulką",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      },
+      "en": {
+        "date": "2026-12-11",
+        "soup": "Lentil & pumpkin soup",
+        "main": "Potato & “cheese” pierogi",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      }
+    },
+    {
+      "pl": {
+        "date": "2026-12-14",
+        "soup": "Krupnik z kaszą jęczmienną",
+        "main": "Gołąbki z kaszą gryczaną w sosie pomidorowym",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      },
+      "en": {
+        "date": "2026-12-14",
+        "soup": "Barley soup",
+        "main": "Buckwheat cabbage rolls in tomato sauce",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      }
+    },
+    {
+      "pl": {
+        "date": "2026-12-15",
+        "soup": "Pomidorowa z ryżem",
+        "main": "Kotlet z kalafiora, kopytka, surówka z kapusty",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      },
+      "en": {
+        "date": "2026-12-15",
+        "soup": "Tomato soup with rice",
+        "main": "Cauliflower cutlet, potato dumplings, slaw",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      }
+    },
+    {
+      "pl": {
+        "date": "2026-12-16",
+        "soup": "Ogórkowa",
+        "main": "Dal z soczewicy, ryż, chutney z mango",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      },
+      "en": {
+        "date": "2026-12-16",
+        "soup": "Pickled cucumber soup",
+        "main": "Lentil dal, rice, mango chutney",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      }
+    },
+    {
+      "pl": {
+        "date": "2026-12-17",
+        "soup": "Grochówka z wędzoną papryką",
+        "main": "Leniwe z masłem i bułką tartą",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      },
+      "en": {
+        "date": "2026-12-17",
+        "soup": "Split pea soup with smoked paprika",
+        "main": "Lazy dumplings with butter and breadcrumbs",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      }
+    },
+    {
+      "pl": {
+        "date": "2026-12-18",
+        "soup": "Zupa z soczewicy i dyni",
+        "main": "Pierogi ruskie z cebulką",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      },
+      "en": {
+        "date": "2026-12-18",
+        "soup": "Lentil & pumpkin soup",
+        "main": "Potato & “cheese” pierogi",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      }
+    },
+    {
+      "pl": {
+        "date": "2026-12-21",
+        "soup": "Krupnik z kaszą jęczmienną",
+        "main": "Gołąbki z kaszą gryczaną w sosie pomidorowym",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      },
+      "en": {
+        "date": "2026-12-21",
+        "soup": "Barley soup",
+        "main": "Buckwheat cabbage rolls in tomato sauce",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      }
+    },
+    {
+      "pl": {
+        "date": "2026-12-22",
+        "soup": "Pomidorowa z ryżem",
+        "main": "Kotlet z kalafiora, kopytka, surówka z kapusty",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      },
+      "en": {
+        "date": "2026-12-22",
+        "soup": "Tomato soup with rice",
+        "main": "Cauliflower cutlet, potato dumplings, slaw",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      }
+    },
+    {
+      "pl": {
+        "date": "2026-12-23",
+        "soup": "Ogórkowa",
+        "main": "Dal z soczewicy, ryż, chutney z mango",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      },
+      "en": {
+        "date": "2026-12-23",
+        "soup": "Pickled cucumber soup",
+        "main": "Lentil dal, rice, mango chutney",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      }
+    },
+    {
+      "pl": {
+        "date": "2026-12-24",
+        "soup": "Grochówka z wędzoną papryką",
+        "main": "Leniwe z masłem i bułką tartą",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      },
+      "en": {
+        "date": "2026-12-24",
+        "soup": "Split pea soup with smoked paprika",
+        "main": "Lazy dumplings with butter and breadcrumbs",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      }
+    },
+    {
+      "pl": {
+        "date": "2026-12-25",
+        "soup": "Zupa z soczewicy i dyni",
+        "main": "Pierogi ruskie z cebulką",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      },
+      "en": {
+        "date": "2026-12-25",
+        "soup": "Lentil & pumpkin soup",
+        "main": "Potato & “cheese” pierogi",
+        "price": 3900,
+        "availableOnline": true,
+        "portionsLimit": 40
+      }
+    }
+  ],
+  "events": [
+    {
+      "pl": {
+        "title": "Kolacja fermentacyjna — 7 dań",
+        "slug": "kolacja-fermentacyjna",
+        "date": "2027-01-01T18:00:00.000Z",
+        "description": "Siedem dań zbudowanych wokół naszej piwniczki: kimchi, miso z grochu, garum z grzybów, kombucha jako aperitif. Z parowaniem win naturalnych (dodatkowo 120 zł).",
+        "price": 18900,
+        "seats": 24,
+        "eventStatus": "upcoming"
+      },
+      "en": {
+        "title": "Fermentation dinner — 7 courses",
+        "slug": "kolacja-fermentacyjna",
+        "date": "2027-01-01T18:00:00.000Z",
+        "description": "Seven courses built around our cellar: kimchi, pea miso, mushroom garum and kombucha as an aperitif. Natural wine pairing available (+120 zł).",
+        "price": 18900,
+        "seats": 24,
+        "eventStatus": "upcoming"
+      }
+    },
+    {
+      "pl": {
+        "title": "Dzikie rośliny Mazowsza — 6 dań",
+        "slug": "dzikie-rosliny-mazowsza",
+        "date": "2027-02-05T18:00:00.000Z",
+        "description": "Kolacja z zebranymi przez nas dzikimi roślinami: pokrzywa, czosnek niedźwiedzi, podagrycznik. Opowiada nasza szefowa kuchni.",
+        "price": 17900,
+        "seats": 24,
+        "eventStatus": "upcoming"
+      },
+      "en": {
+        "title": "Wild plants of Mazovia — 6 courses",
+        "slug": "dzikie-rosliny-mazowsza",
+        "date": "2027-02-05T18:00:00.000Z",
+        "description": "A dinner of foraged wild plants: nettle, wild garlic, ground elder — told by our head chef.",
+        "price": 17900,
+        "seats": 24,
+        "eventStatus": "upcoming"
+      }
+    },
+    {
+      "pl": {
+        "title": "Zakwas i ogień — kolacja z piekarnią",
+        "slug": "zakwas-i-ogien",
+        "date": "2027-03-05T18:00:00.000Z",
+        "description": "Wieczór przy piecu: pieczywo prosto z pieca, warzywa z żaru i masła roślinne w pięciu odsłonach.",
+        "price": 16900,
+        "seats": 24,
+        "eventStatus": "upcoming"
+      },
+      "en": {
+        "title": "Sourdough & fire — bakery dinner",
+        "slug": "zakwas-i-ogien",
+        "date": "2027-03-05T18:00:00.000Z",
+        "description": "An evening by the oven: bread straight from the fire, ember-roasted vegetables and five plant butters.",
+        "price": 16900,
+        "seats": 24,
+        "eventStatus": "upcoming"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "pl": {
+        "title": "O nas",
+        "slug": "o-nas",
+        "blocks": [
+          {
+            "__component": "blocks.text",
+            "heading": "Jedzenie, które smakuje",
+            "body": "Korzeń zaczął się od piekarni w piwnicy i słoików z kiszonkami na każdym parapecie. Dziś to 40 miejsc na Mokotowie, kuchnia, która zmienia kartę razem z porami roku, i zespół, który wierzy, że roślinne jedzenie nie musi niczego udowadniać — ma po prostu smakować.\n\nPieczemy chleb na zakwasie codziennie rano, fermentujemy warzywa przez cały rok, a kombuchę robimy w piwnicy obok. Wina wybieramy od małych winiarzy, którzy pracują bez chemii."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "Dostępność",
+            "body": "Wejście do restauracji jest bez progu, a toaleta jest dostosowana do potrzeb osób z niepełnosprawnościami. Menu jest dostępne w wersji HTML, czytelnej dla czytników ekranu."
+          },
+          {
+            "__component": "blocks.suppliers",
+            "items": [
+              {
+                "name": "Ekofarma Zielony Zagon",
+                "place": "Garwolin",
+                "what": "warzywa sezonowe i zioła"
+              },
+              {
+                "name": "Sad Pod Lipą",
+                "place": "Grójec",
+                "what": "jabłka, gruszki, pigwa"
+              },
+              {
+                "name": "Grzybiarnia Leśny Kąt",
+                "place": "Otwock",
+                "what": "boczniaki i shiitake"
+              },
+              {
+                "name": "Młyn Wodny Bugaj",
+                "place": "Siedlce",
+                "what": "mąka żytnia na zakwas"
+              },
+              {
+                "name": "Winnica Dwa Brzegi",
+                "place": "Kazimierz Dolny",
+                "what": "wina naturalne"
+              },
+              {
+                "name": "Tofurnia Soja i Spółka",
+                "place": "Warszawa",
+                "what": "tofu i tempeh"
+              }
+            ]
+          },
+          {
+            "__component": "blocks.cta",
+            "label": "Zarezerwuj stolik",
+            "href": "/rezerwacja",
+            "text": "Wpadnij na kolację — mamy 40 miejsc."
+          }
+        ],
+        "seo": {
+          "metaTitle": "O nas",
+          "metaDescription": "Korzeń to sezonowa kuchnia roślinna na Mokotowie: fermentacje, zakwas z własnej piekarni i naturalne wina."
+        }
+      },
+      "en": {
+        "title": "About us",
+        "slug": "o-nas",
+        "blocks": [
+          {
+            "__component": "blocks.text",
+            "heading": "Food that tastes great",
+            "body": "Korzeń started as a basement bakery and jars of ferments on every windowsill. Today it is 40 seats in Mokotów, a kitchen that changes its menu with the seasons and a team that believes plant-based food has nothing to prove — it just has to taste good.\n\nWe bake sourdough every morning, ferment vegetables all year round and brew kombucha in the cellar next door. Our wines come from small growers who work without chemistry."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "Accessibility",
+            "body": "The entrance is step-free and we have an accessible toilet. The menu is published as HTML, readable by screen readers."
+          },
+          {
+            "__component": "blocks.suppliers",
+            "items": [
+              {
+                "name": "Ekofarma Zielony Zagon",
+                "place": "Garwolin",
+                "what": "seasonal vegetables and herbs"
+              },
+              {
+                "name": "Sad Pod Lipą",
+                "place": "Grójec",
+                "what": "apples, pears, quince"
+              },
+              {
+                "name": "Grzybiarnia Leśny Kąt",
+                "place": "Otwock",
+                "what": "oyster and shiitake mushrooms"
+              },
+              {
+                "name": "Młyn Wodny Bugaj",
+                "place": "Siedlce",
+                "what": "rye flour for our sourdough"
+              },
+              {
+                "name": "Winnica Dwa Brzegi",
+                "place": "Kazimierz Dolny",
+                "what": "natural wines"
+              },
+              {
+                "name": "Tofurnia Soja i Spółka",
+                "place": "Warszawa",
+                "what": "tofu and tempeh"
+              }
+            ]
+          },
+          {
+            "__component": "blocks.cta",
+            "label": "Book a table",
+            "href": "/rezerwacja",
+            "text": "Come for dinner — we have 40 seats."
+          }
+        ],
+        "seo": {
+          "metaTitle": "About us",
+          "metaDescription": "Korzeń is a seasonal plant-based kitchen in Mokotów: ferments, house sourdough and natural wines."
+        }
+      }
+    },
+    {
+      "pl": {
+        "title": "Regulamin",
+        "slug": "regulamin",
+        "blocks": [
+          {
+            "__component": "blocks.text",
+            "heading": "Uwaga",
+            "body": "Dokument przykładowy w aplikacji demonstracyjnej. Restauracja Korzeń jest fikcyjna."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "1. Zamówienia online",
+            "body": "Zamówienia z odbiorem osobistym i dowozem przyjmujemy codziennie od otwarcia do godziny przed zamknięciem. Zamówienie jest złożone po opłaceniu. Restauracja potwierdza przyjęcie zamówienia i podaje szacowany czas realizacji. Dowóz realizujemy w strefach określonych kodami pocztowymi; minimalna wartość zamówienia i opłata za dowóz zależą od strefy."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "2. Płatności i zwroty",
+            "body": "Płatności obsługuje operator płatności (BLIK, Przelewy24, karta). W przypadku odrzucenia lub anulowania opłaconego zamówienia przez restaurację zwracamy całą kwotę tą samą metodą płatności, a część opłaconą voucherem przywracamy na saldo vouchera."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "3. Vouchery",
+            "body": "Voucher jest ważny 12 miesięcy od zakupu. Można go wykorzystać na wszystkie pozycje, także napoje i napiwek, wielokrotnie, do wyczerpania salda — online i na miejscu. Voucher nie podlega wymianie na gotówkę."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "4. Napiwki",
+            "body": "Napiwek jest dobrowolny i domyślnie wynosi 0%. 100% napiwku trafia do zespołu kuchni i sali."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "5. Reklamacje",
+            "body": "Reklamacje można składać e-mailem na adres kontakt@korzen.example w ciągu 14 dni. Odpowiadamy w ciągu 14 dni."
+          }
+        ],
+        "seo": {
+          "metaTitle": "Regulamin",
+          "metaDescription": "Regulamin zamówień online, voucherów i rezerwacji."
+        }
+      },
+      "en": {
+        "title": "Terms of service",
+        "slug": "regulamin",
+        "blocks": [
+          {
+            "__component": "blocks.text",
+            "heading": "Note",
+            "body": "Sample document in a demo application. Korzeń is a fictional restaurant."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "1. Online orders",
+            "body": "We accept pickup and delivery orders daily from opening until one hour before closing. An order is placed once paid. The restaurant confirms the order and gives an estimated time. Delivery is available in zones defined by postcodes; the minimum order value and delivery fee depend on the zone."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "2. Payments and refunds",
+            "body": "Payments are processed by a payment provider (BLIK, Przelewy24, card). If the restaurant rejects or cancels a paid order, we refund the full amount using the same payment method; any part paid with a voucher is restored to the voucher balance."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "3. Gift vouchers",
+            "body": "A voucher is valid for 12 months from purchase. It can be used for everything, including drinks and tips, multiple times until the balance is used up — online and on site. Vouchers cannot be exchanged for cash."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "4. Tips",
+            "body": "Tips are voluntary and default to 0%. 100% of tips go to the kitchen and floor team."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "5. Complaints",
+            "body": "Complaints can be sent to kontakt@korzen.example within 14 days. We reply within 14 days."
+          }
+        ],
+        "seo": {
+          "metaTitle": "Terms of service",
+          "metaDescription": "Terms for online orders, vouchers and bookings."
+        }
+      }
+    },
+    {
+      "pl": {
+        "title": "Polityka prywatności",
+        "slug": "polityka-prywatnosci",
+        "blocks": [
+          {
+            "__component": "blocks.text",
+            "heading": "Uwaga",
+            "body": "Dokument przykładowy w aplikacji demonstracyjnej. Restauracja Korzeń jest fikcyjna."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "Administrator danych",
+            "body": "Administratorem danych jest Korzeń sp. z o.o. (dane fikcyjne), ul. Przykładowa 12, 02-512 Warszawa. Dane przetwarzamy w celu realizacji zamówień, rezerwacji i sprzedaży voucherów (art. 6 ust. 1 lit. b RODO) oraz rozliczeń (art. 6 ust. 1 lit. c RODO)."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "Odbiorcy i okres przechowywania",
+            "body": "Dane przekazujemy operatorowi płatności i dostawcy poczty e-mail. Dane zamówień przechowujemy przez okres wymagany przepisami podatkowymi. Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i wniesienia skargi do PUODO."
+          }
+        ],
+        "seo": {
+          "metaTitle": "Polityka prywatności",
+          "metaDescription": "Jak przetwarzamy dane osobowe."
+        }
+      },
+      "en": {
+        "title": "Privacy policy",
+        "slug": "polityka-prywatnosci",
+        "blocks": [
+          {
+            "__component": "blocks.text",
+            "heading": "Note",
+            "body": "Sample document in a demo application. Korzeń is a fictional restaurant."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "Data controller",
+            "body": "The data controller is Korzeń sp. z o.o. (fictional), ul. Przykładowa 12, 02-512 Warsaw. We process data to fulfil orders, bookings and voucher sales (Art. 6(1)(b) GDPR) and for accounting (Art. 6(1)(c) GDPR)."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "Recipients and retention",
+            "body": "We share data with our payment provider and e-mail provider. Order data is kept for the period required by tax law. You have the right to access, rectify, erase and restrict processing of your data and to lodge a complaint with the supervisory authority."
+          }
+        ],
+        "seo": {
+          "metaTitle": "Privacy policy",
+          "metaDescription": "How we process personal data."
+        }
+      }
+    },
+    {
+      "pl": {
+        "title": "Polityka cookies",
+        "slug": "cookies",
+        "blocks": [
+          {
+            "__component": "blocks.text",
+            "heading": "Uwaga",
+            "body": "Dokument przykładowy w aplikacji demonstracyjnej. Restauracja Korzeń jest fikcyjna."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "Jakich plików cookie używamy",
+            "body": "Używamy wyłącznie niezbędnych plików cookie: sesji panelu obsługi, ochrony przed CSRF oraz identyfikatora sesji demo (demo_sid), który pozwala pokazać Ci Twoje wiadomości w skrzynce demo. Statystyki odwiedzin zbieramy narzędziem, które nie używa cookies. Koszyk przechowujemy w localStorage Twojej przeglądarki."
+          }
+        ],
+        "seo": {
+          "metaTitle": "Cookies",
+          "metaDescription": "Jakich ciasteczek używamy."
+        }
+      },
+      "en": {
+        "title": "Cookie policy",
+        "slug": "cookies",
+        "blocks": [
+          {
+            "__component": "blocks.text",
+            "heading": "Note",
+            "body": "Sample document in a demo application. Korzeń is a fictional restaurant."
+          },
+          {
+            "__component": "blocks.text",
+            "heading": "Cookies we use",
+            "body": "We only use strictly necessary cookies: the staff panel session, CSRF protection and the demo session id (demo_sid) used to show your messages in the demo inbox. Visit statistics are collected with a cookieless tool. Your cart is stored in your browser’s localStorage."
+          }
+        ],
+        "seo": {
+          "metaTitle": "Cookies",
+          "metaDescription": "Which cookies we use."
+        }
+      }
+    }
+  ],
+  "singles": {
+    "opening-hour": {
+      "pl": {
+        "weekly": [
+          {
+            "day": 1,
+            "open": "12:00",
+            "close": "22:00"
+          },
+          {
+            "day": 2,
+            "open": "12:00",
+            "close": "22:00"
+          },
+          {
+            "day": 3,
+            "open": "12:00",
+            "close": "22:00"
+          },
+          {
+            "day": 4,
+            "open": "12:00",
+            "close": "22:00"
+          },
+          {
+            "day": 5,
+            "open": "12:00",
+            "close": "23:00"
+          },
+          {
+            "day": 6,
+            "open": "12:00",
+            "close": "23:00"
+          },
+          {
+            "day": 7,
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "exceptions": [
+          {
+            "date": "2026-12-24",
+            "closed": true,
+            "note": "Wigilia — zamknięte"
+          },
+          {
+            "date": "2026-12-25",
+            "closed": true,
+            "note": "Boże Narodzenie — zamknięte"
+          },
+          {
+            "date": "2026-12-26",
+            "closed": true,
+            "note": "Drugi dzień świąt — zamknięte"
+          },
+          {
+            "date": "2026-12-31",
+            "closed": false,
+            "open": "12:00",
+            "close": "18:00",
+            "note": "Sylwester — krócej"
+          },
+          {
+            "date": "2027-01-01",
+            "closed": true,
+            "note": "Nowy Rok — zamknięte"
+          },
+          {
+            "date": "2027-12-24",
+            "closed": true,
+            "note": "Wigilia — zamknięte"
+          },
+          {
+            "date": "2027-12-25",
+            "closed": true,
+            "note": "Boże Narodzenie — zamknięte"
+          },
+          {
+            "date": "2027-12-26",
+            "closed": true,
+            "note": "Drugi dzień świąt — zamknięte"
+          },
+          {
+            "date": "2027-12-31",
+            "closed": false,
+            "open": "12:00",
+            "close": "18:00",
+            "note": "Sylwester — krócej"
+          },
+          {
+            "date": "2028-01-01",
+            "closed": true,
+            "note": "Nowy Rok — zamknięte"
+          }
+        ]
+      },
+      "en": {
+        "weekly": [
+          {
+            "day": 1,
+            "open": "12:00",
+            "close": "22:00"
+          },
+          {
+            "day": 2,
+            "open": "12:00",
+            "close": "22:00"
+          },
+          {
+            "day": 3,
+            "open": "12:00",
+            "close": "22:00"
+          },
+          {
+            "day": 4,
+            "open": "12:00",
+            "close": "22:00"
+          },
+          {
+            "day": 5,
+            "open": "12:00",
+            "close": "23:00"
+          },
+          {
+            "day": 6,
+            "open": "12:00",
+            "close": "23:00"
+          },
+          {
+            "day": 7,
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "exceptions": [
+          {
+            "date": "2026-12-24",
+            "closed": true,
+            "note": "Christmas Eve — closed"
+          },
+          {
+            "date": "2026-12-25",
+            "closed": true,
+            "note": "Christmas — closed"
+          },
+          {
+            "date": "2026-12-26",
+            "closed": true,
+            "note": "Boxing Day — closed"
+          },
+          {
+            "date": "2026-12-31",
+            "closed": false,
+            "open": "12:00",
+            "close": "18:00",
+            "note": "New Year's Eve — shorter hours"
+          },
+          {
+            "date": "2027-01-01",
+            "closed": true,
+            "note": "New Year's Day — closed"
+          },
+          {
+            "date": "2027-12-24",
+            "closed": true,
+            "note": "Christmas Eve — closed"
+          },
+          {
+            "date": "2027-12-25",
+            "closed": true,
+            "note": "Christmas — closed"
+          },
+          {
+            "date": "2027-12-26",
+            "closed": true,
+            "note": "Boxing Day — closed"
+          },
+          {
+            "date": "2027-12-31",
+            "closed": false,
+            "open": "12:00",
+            "close": "18:00",
+            "note": "New Year's Eve — shorter hours"
+          },
+          {
+            "date": "2028-01-01",
+            "closed": true,
+            "note": "New Year's Day — closed"
+          }
+        ]
+      }
+    },
+    "ordering-setting": {
+      "pl": {
+        "asapPickupMin": 30,
+        "asapDeliveryMin": 50,
+        "maxOrdersPerSlot": 6,
+        "packagingRule": {
+          "perItem": 200,
+          "max": 1000
+        },
+        "tipPresets": [
+          0,
+          5,
+          10,
+          15
+        ],
+        "deliveryZones": [
+          {
+            "key": "A",
+            "name": "Strefa A",
+            "prefixes": [
+              "02-5",
+              "02-6",
+              "00-7"
+            ],
+            "minOrder": 5000,
+            "fee": 700,
+            "freeFrom": 12000
+          },
+          {
+            "key": "B",
+            "name": "Strefa B",
+            "prefixes": [
+              "02-0",
+              "02-7",
+              "00-5",
+              "00-6",
+              "02-9"
+            ],
+            "minOrder": 8000,
+            "fee": 1200,
+            "freeFrom": 18000
+          }
+        ]
+      },
+      "en": {
+        "asapPickupMin": 30,
+        "asapDeliveryMin": 50,
+        "maxOrdersPerSlot": 6,
+        "packagingRule": {
+          "perItem": 200,
+          "max": 1000
+        },
+        "tipPresets": [
+          0,
+          5,
+          10,
+          15
+        ],
+        "deliveryZones": [
+          {
+            "key": "A",
+            "name": "Strefa A",
+            "prefixes": [
+              "02-5",
+              "02-6",
+              "00-7"
+            ],
+            "minOrder": 5000,
+            "fee": 700,
+            "freeFrom": 12000
+          },
+          {
+            "key": "B",
+            "name": "Strefa B",
+            "prefixes": [
+              "02-0",
+              "02-7",
+              "00-5",
+              "00-6",
+              "02-9"
+            ],
+            "minOrder": 8000,
+            "fee": 1200,
+            "freeFrom": 18000
+          }
+        ]
+      }
+    },
+    "reservation-setting": {
+      "pl": {
+        "slotCapacity": 16,
+        "windowCapacity": 40,
+        "windowMinutes": 120,
+        "maxPartySize": 8,
+        "daysAhead": 30,
+        "blockedRanges": []
+      },
+      "en": {
+        "slotCapacity": 16,
+        "windowCapacity": 40,
+        "windowMinutes": 120,
+        "maxPartySize": 8,
+        "daysAhead": 30,
+        "blockedRanges": []
+      }
+    },
+    "voucher-setting": {
+      "pl": {
+        "presetAmounts": [
+          10000,
+          15000,
+          20000,
+          30000
+        ],
+        "customMin": 5000,
+        "customMax": 100000,
+        "validityMonths": 12,
+        "templates": [
+          {
+            "key": "uniwersalny",
+            "name": "Uniwersalny",
+            "background": "#1F3B2D",
+            "foreground": "#F6F1E7",
+            "accent": "#C4623A"
+          },
+          {
+            "key": "urodziny",
+            "name": "Urodziny",
+            "background": "#9C4824",
+            "foreground": "#FFFFFF",
+            "accent": "#F6F1E7"
+          },
+          {
+            "key": "swieta",
+            "name": "Święta",
+            "background": "#F6F1E7",
+            "foreground": "#1F3B2D",
+            "accent": "#9E2A2B"
+          }
+        ]
+      },
+      "en": {
+        "presetAmounts": [
+          10000,
+          15000,
+          20000,
+          30000
+        ],
+        "customMin": 5000,
+        "customMax": 100000,
+        "validityMonths": 12,
+        "templates": [
+          {
+            "key": "uniwersalny",
+            "name": "Classic",
+            "background": "#1F3B2D",
+            "foreground": "#F6F1E7",
+            "accent": "#C4623A"
+          },
+          {
+            "key": "urodziny",
+            "name": "Birthday",
+            "background": "#9C4824",
+            "foreground": "#FFFFFF",
+            "accent": "#F6F1E7"
+          },
+          {
+            "key": "swieta",
+            "name": "Holidays",
+            "background": "#F6F1E7",
+            "foreground": "#1F3B2D",
+            "accent": "#9E2A2B"
+          }
+        ]
+      }
+    },
+    "banner": {
+      "pl": {
+        "text": "24–26.12 zamknięte. 31.12 do 18:00. Wesołych Świąt!",
+        "variant": "info",
+        "activeFrom": "2026-12-01T00:00:00.000Z",
+        "activeTo": "2026-12-27T00:00:00.000Z"
+      },
+      "en": {
+        "text": "Closed 24–26 Dec. 31 Dec until 6 pm. Happy holidays!",
+        "variant": "info",
+        "activeFrom": "2026-12-01T00:00:00.000Z",
+        "activeTo": "2026-12-27T00:00:00.000Z"
+      }
+    },
+    "business-info": {
+      "pl": {
+        "name": "Korzeń — kuchnia roślinna",
+        "tagline": "Jedzenie, które smakuje. Przy okazji roślinne.",
+        "street": "ul. Przykładowa 12",
+        "postcode": "02-512",
+        "city": "Warszawa",
+        "phone": "+48 22 100 20 30",
+        "email": "kontakt@korzen.example",
+        "nip": "1234563218",
+        "socials": [
+          {
+            "name": "Instagram",
+            "url": "https://example.com/korzen/instagram"
+          },
+          {
+            "name": "Facebook",
+            "url": "https://example.com/korzen/facebook"
+          }
+        ],
+        "lat": 52.1985,
+        "lng": 21.0263,
+        "priceRange": "$$",
+        "seats": 40
+      },
+      "en": {
+        "name": "Korzeń — kuchnia roślinna",
+        "tagline": "Food that tastes great. Plant-based, by the way.",
+        "street": "ul. Przykładowa 12",
+        "postcode": "02-512",
+        "city": "Warszawa",
+        "phone": "+48 22 100 20 30",
+        "email": "kontakt@korzen.example",
+        "nip": "1234563218",
+        "socials": [
+          {
+            "name": "Instagram",
+            "url": "https://example.com/korzen/instagram"
+          },
+          {
+            "name": "Facebook",
+            "url": "https://example.com/korzen/facebook"
+          }
+        ],
+        "lat": 52.1985,
+        "lng": 21.0263,
+        "priceRange": "$$",
+        "seats": 40
+      }
+    }
+  }
+}

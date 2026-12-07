@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_blocks_cta",
+  "info": {
+    "displayName": "Wezwanie do działania"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "href": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    }
+  }
+}

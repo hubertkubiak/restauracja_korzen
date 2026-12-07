@@ -1,0 +1,33 @@
+{
+  "name": "@korzen/cms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Korzeń CMS (Strapi v5). Separate package with its own node_modules — see docs/decisions.md (ADR-003).",
+  "scripts": {
+    "dev": "node scripts/strapi.cjs develop",
+    "start": "node scripts/strapi.cjs start",
+    "build": "node scripts/strapi.cjs build",
+    "seed": "node --env-file-if-exists=../../.env scripts/seed.cjs",
+    "strapi": "strapi"
+  },
+  "dependencies": {
+    "@strapi/plugin-users-permissions": "5.65.0",
+    "@strapi/strapi": "5.65.0",
+    "pg": "^8.16.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.0",
+    "styled-components": "^6.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20 <=24"
+  },
+  "allowScripts": {
+    "@swc/core@1.16.30": true,
+    "esbuild@0.28.2": true,
+    "esbuild@0.25.12": true
+  }
+}

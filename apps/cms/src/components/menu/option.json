@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_menu_option",
+  "info": {
+    "displayName": "Opcja"
+  },
+  "options": {},
+  "attributes": {
+    "key": {
+      "type": "string",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "priceDelta": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

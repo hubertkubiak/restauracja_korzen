@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_menu_option_group",
+  "info": {
+    "displayName": "Grupa opcji"
+  },
+  "options": {},
+  "attributes": {
+    "key": {
+      "type": "string",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "single",
+        "multiple"
+      ],
+      "default": "single"
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "min": {
+      "type": "integer",
+      "default": 0
+    },
+    "max": {
+      "type": "integer",
+      "default": 1
+    },
+    "options": {
+      "type": "component",
+      "component": "menu.option",
+      "repeatable": true
+    }
+  }
+}

@@ -7,3 +7,5 @@ generated
 pnpm-lock.yaml
 apps/cms
 spec.md
+apps/cms/data
+apps/web/CLAUDE.md

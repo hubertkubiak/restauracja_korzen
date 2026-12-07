@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_hours_exception",
+  "info": {
+    "displayName": "Wyjątek"
+  },
+  "options": {},
+  "attributes": {
+    "date": {
+      "type": "date"
+    },
+    "closed": {
+      "type": "boolean",
+      "default": true
+    },
+    "open": {
+      "type": "string"
+    },
+    "close": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_vouchers_template",
+  "info": {
+    "displayName": "Szablon vouchera"
+  },
+  "options": {},
+  "attributes": {
+    "key": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "background": {
+      "type": "string"
+    },
+    "foreground": {
+      "type": "string"
+    },
+    "accent": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}
