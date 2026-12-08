@@ -13,9 +13,12 @@ export const panelRoutes: Routes = [
       {
         path: '',
         pathMatch: 'full',
-        redirectTo: () => {
+        // Redirects run before guards (staffGuard hasn't loaded the session yet), so load it here.
+        redirectTo: async () => {
           const auth = inject(PanelAuth);
-          return inject(Router).parseUrl(auth.homeFor(auth.me()!.role));
+          const router = inject(Router);
+          const me = await auth.load();
+          return router.parseUrl(me ? auth.homeFor(me.role) : '/panel/logowanie');
         },
       },
       {
