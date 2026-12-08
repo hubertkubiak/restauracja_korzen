@@ -432,9 +432,22 @@ import { todayText } from '../../layout/today';
       border-top: 1px solid var(--c-line);
       align-items: baseline;
     }
+    /* Mobile: description and place sit under the name, not in the number column. */
+    .suppliers .what,
+    .suppliers .place {
+      grid-column: 2;
+      text-align: left;
+    }
     @media (min-width: 760px) {
       .suppliers li {
         grid-template-columns: 48px 1.2fr 1.5fr 0.8fr;
+      }
+      .suppliers .what,
+      .suppliers .place {
+        grid-column: auto;
+      }
+      .suppliers .place {
+        text-align: right;
       }
     }
     .suppliers strong {
@@ -452,7 +465,6 @@ import { todayText } from '../../layout/today';
       color: var(--c-ink-muted);
     }
     .place {
-      text-align: right;
       color: var(--c-ink-muted);
       font-size: 0.9rem;
     }

@@ -112,7 +112,8 @@ img {
   padding: 0 var(--space-4);
 }
 .section {
-  padding: var(--space-7) 0;
+  /* Block-only, so it doesn't wipe .container's side padding on `section container`. */
+  padding-block: var(--space-7);
 }
 .eyebrow {
   font-size: 0.8rem;
