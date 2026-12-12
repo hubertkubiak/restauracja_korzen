@@ -38,6 +38,7 @@
   --space-7: 48px;
   --space-8: 72px;
   --container: 1160px;
+  --header-h: 72px; /* sticky site header; offsets below it depend on this */
   --focus: 0 0 0 3px var(--c-paper), 0 0 0 5px var(--c-terracotta-700);
   color-scheme: light;
 }

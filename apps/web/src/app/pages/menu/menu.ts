@@ -114,7 +114,7 @@ import { MENU_FILTERS, type MenuFilter, applyFilters, parseFilters } from './fil
     }
     .tabs {
       position: sticky;
-      top: 68px;
+      top: var(--header-h);
       z-index: 20;
       background: var(--c-cream);
       padding: 10px 0;

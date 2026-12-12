@@ -78,7 +78,7 @@ import { LangService } from '../core/i18n/i18n';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 72px;
+      min-height: var(--header-h);
       gap: 16px;
     }
     .brand {
@@ -166,7 +166,7 @@ import { LangService } from '../core/i18n/i18n';
       nav {
         display: none;
         position: absolute;
-        inset: 68px 0 auto 0;
+        inset: 100% 0 auto 0;
         background: var(--c-cream);
         flex-direction: column;
         align-items: stretch;
