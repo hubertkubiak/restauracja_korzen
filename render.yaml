@@ -1,0 +1,77 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Dashboard → New → Blueprint → this repository. Guide: docs/deploy.md.
+#
+# The API is a private service (reachable only through the web proxy), which needs a paid plan:
+# free services cannot receive private network traffic.
+
+services:
+  - type: web
+    name: korzen-web
+    runtime: docker
+    dockerfilePath: ./docker/web.Dockerfile
+    region: frankfurt
+    plan: 0.5c-512mb
+    healthCheckPath: /robots.txt
+    envVars:
+      - key: PORT
+        value: '4000'
+      - key: API_INTERNAL_URL
+        fromService:
+          type: pserv
+          name: korzen-api
+          property: hostport
+      - key: PUBLIC_WEB_URL
+        fromService:
+          type: web
+          name: korzen-web
+          envVarKey: RENDER_EXTERNAL_URL
+      # Render's edge is Cloudflare, which sets this header to the visitor's address.
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
+
+  - type: pserv
+    name: korzen-api
+    runtime: docker
+    dockerfilePath: ./docker/api.Dockerfile
+    region: frankfurt
+    plan: 0.5c-512mb
+    numInstances: 1 # SSE and the event bus live in memory
+    envVars:
+      - key: PORT # what `hostport` above resolves to
+        value: '3000'
+      - key: API_PORT
+        value: '3000'
+      - key: DATABASE_URL
+        fromDatabase:
+          name: korzen-db
+          property: connectionString
+      - key: PUBLIC_WEB_URL
+        fromService:
+          type: web
+          name: korzen-web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: DEMO_MODE
+        value: 'true'
+      - key: DEMO_AUTO_KITCHEN
+        value: 'true'
+      - key: DEMO_ALWAYS_OPEN
+        value: 'true'
+      # Not a secret: the demo shows it to visitors on /demo.
+      - key: DEMO_STAFF_PASSWORD
+        value: korzen-demo-2026
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: VOUCHER_PEPPER # never change after launch: it would invalidate voucher codes
+        generateValue: true
+      # Signs the fake gateway's events; replace it with `whsec_…` when enabling Stripe.
+      - key: STRIPE_WEBHOOK_SECRET
+        generateValue: true
+
+databases:
+  - name: korzen-db
+    databaseName: korzen
+    user: korzen
+    region: frankfurt
+    plan: 0.1c-256mb
+    postgresMajorVersion: '16'
+    ipAllowList: [] # internal connections only

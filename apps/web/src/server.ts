@@ -6,14 +6,20 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { createProxyMiddleware } from 'http-proxy-middleware';
+import { isIP } from 'node:net';
 import { join } from 'node:path';
+import { apiOrigin } from './api-origin';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
-const API = process.env['API_INTERNAL_URL'] ?? 'http://localhost:3000';
-const SITE = process.env['PUBLIC_WEB_URL'] ?? 'https://korzen.example';
+const API = apiOrigin(process.env['API_INTERNAL_URL']);
+const SITE = process.env['PUBLIC_WEB_URL'] || 'https://korzen.example';
 
 const app = express();
-const angularApp = new AngularNodeAppEngine();
+// Angular only renders requests for known hosts (SSRF protection): the public domain is added to the
+// ones from angular.json. NG_ALLOWED_HOSTS (comma-separated) overrides it, e.g. for several domains.
+const angularApp = new AngularNodeAppEngine(
+  process.env['NG_ALLOWED_HOSTS'] ? {} : { allowedHosts: [new URL(SITE).hostname] },
+);
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
@@ -31,6 +37,11 @@ app.use((_req, res, next) => {
   next();
 });
 
+// Behind a CDN + load balancer (Render) the last X-Forwarded-For entry is the platform's own proxy,
+// so every visitor would share the API rate limits. CLIENT_IP_HEADER names a header set by the edge.
+// Enable it only where the edge overwrites that header — otherwise clients could spoof their IP.
+const CLIENT_IP_HEADER = process.env['CLIENT_IP_HEADER']?.toLowerCase();
+
 // Same-origin API: cookies (demo_sid, staff session) work without CORS. SSE streams pass through.
 app.use(
   '/api',
@@ -40,6 +51,12 @@ app.use(
     xfwd: true,
     proxyTimeout: 0,
     timeout: 0,
+    on: {
+      proxyReq: (proxyReq, req) => {
+        const ip = CLIENT_IP_HEADER && req.headers[CLIENT_IP_HEADER];
+        if (typeof ip === 'string' && isIP(ip)) proxyReq.setHeader('X-Forwarded-For', ip);
+      },
+    },
   }),
 );
 
