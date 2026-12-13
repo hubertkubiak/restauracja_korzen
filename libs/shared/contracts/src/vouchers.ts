@@ -4,11 +4,16 @@ import { EmailSchema, LocaleSchema, NameSchema, TurnstileSchema } from './common
 export const VOUCHER_CODE_RE =
   /^KORZ-[ABCDEFGHJKMNPQRSTUVWXYZ2-9]{4}-[ABCDEFGHJKMNPQRSTUVWXYZ2-9]{4}$/;
 
+/** Accepts any case, spaces and missing dashes ("korzabcd2345"); outputs KORZ-XXXX-XXXX. */
 export const VoucherCodeSchema = z
   .string()
-  .trim()
-  .toUpperCase()
-  .regex(VOUCHER_CODE_RE, 'Format KORZ-XXXX-XXXX');
+  .transform((s) =>
+    s
+      .toUpperCase()
+      .replace(/[\s-]/g, '')
+      .replace(/^(KORZ)(.{4})(.{4})$/, '$1-$2-$3'),
+  )
+  .pipe(z.string().regex(VOUCHER_CODE_RE, 'Format KORZ-XXXX-XXXX'));
 
 export const VoucherPurchaseRequestSchema = z.object({
   /** whole złoty converted to grosze by the client */

@@ -66,6 +66,12 @@ describe('voucher code', () => {
     expect(VoucherCodeSchema.safeParse('KORZ-ABC1-2345').success).toBe(false); // 1 not in alphabet
     expect(VoucherCodeSchema.safeParse('KORZ-ABCO-2345').success).toBe(false); // O not in alphabet
   });
+  it.each(['korzabcd2345', ' KORZ ABCD 2345 ', 'KORZ-ABCD2345'])('normalizes %j', (code) => {
+    expect(VoucherCodeSchema.parse(code)).toBe('KORZ-ABCD-2345');
+  });
+  it.each(['', 'ABCD-2345', 'KORZ-ABCD-234', 'KORZ-ABCD-23456'])('rejects %j', (code) => {
+    expect(VoucherCodeSchema.safeParse(code).success).toBe(false);
+  });
 });
 
 describe('isApiErrorBody', () => {
