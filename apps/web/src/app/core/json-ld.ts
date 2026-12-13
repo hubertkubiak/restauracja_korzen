@@ -85,7 +85,7 @@ export function eventLd(e: RestaurantEvent, c: BusinessContent, lang: 'pl' | 'en
       price: zl(e.price),
       priceCurrency: 'PLN',
       availability: 'https://schema.org/InStock',
-      url: `${SITE_URL}/wydarzenia`,
+      url: `${SITE_URL}${lang === 'en' ? '/en' : ''}/wydarzenia`,
     },
     organizer: { '@type': 'Organization', name: c.business.name, url: SITE_URL },
   };
