@@ -4,7 +4,7 @@ import { buildContext } from './bootstrap';
 import { createApp } from './app';
 import { closeAllStreams } from './realtime/sse';
 import { features } from './features';
-import { resetDemo } from './demo/seed-data';
+import { isDemoResetDue, resetDemo } from './demo/seed-data';
 
 const config = loadConfig();
 const log = createLogger(config.LOG_LEVEL, !config.isProd);
@@ -12,8 +12,8 @@ const ctx = buildContext(config, log);
 const { routers, rawRouters, start } = features(ctx);
 const app = createApp(ctx, { routers, rawRouters });
 
-// Fresh demo deployment: without this there are no staff accounts or test vouchers until the 04:00 reset.
-if (config.DEMO_MODE && (await ctx.db.order.count()) === 0) await resetDemo(ctx);
+// Seeds a fresh database and catches up on the 04:00 reset when the host was asleep (free hosting).
+if (config.DEMO_MODE && (await isDemoResetDue(ctx))) await resetDemo(ctx);
 
 const server = app.listen(config.API_PORT, () => {
   log.info(

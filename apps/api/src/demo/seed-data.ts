@@ -241,9 +241,24 @@ export async function seedDemoData(ctx: AppContext) {
   });
 }
 
+const RESET_KEY = 'demo_reset_at';
+
+/** True when the demo was never seeded or the last reset is more than 24 h old. */
+export async function isDemoResetDue(ctx: AppContext): Promise<boolean> {
+  const last = await ctx.db.appSetting.findUnique({ where: { key: RESET_KEY } });
+  if (typeof last?.value !== 'string') return true;
+  return ctx.clock().getTime() - Date.parse(last.value) > 86400_000;
+}
+
 /** Nightly demo reset (04:00 Europe/Warsaw). */
 export async function resetDemo(ctx: AppContext) {
   await wipeDemoData(ctx);
   await seedDemoData(ctx);
+  const value = ctx.clock().toISOString();
+  await ctx.db.appSetting.upsert({
+    where: { key: RESET_KEY },
+    create: { key: RESET_KEY, value },
+    update: { value },
+  });
   ctx.log.info('Demo data reset');
 }

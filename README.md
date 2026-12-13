@@ -85,13 +85,13 @@ Więcej: [docs/architecture.md](docs/architecture.md).
 
 ## Jakość w liczbach
 
-| Warstwa                                                  | Testy                                                                                                                         |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Domena (`pricing`, `vouchers`, `orders`, `reservations`) | 100% pokrycia linii i gałęzi; wszystkie ścieżki wyceny, zaokrąglenia napiwków, progi dowozu                                   |
-| `shared/time`                                            | godziny, wyjątki świąteczne, sloty, **zmiana czasu w marcu i październiku**, północ                                           |
-| API (integracyjne, prawdziwy Postgres)                   | 61 testów: webhooki z podpisem Stripe, ponowne dostarczenie zdarzenia, **wyścig dwóch zamówień na jeden voucher**, role, CSRF |
-| Angular                                                  | komponenty: dialog opcji, koszyk, zgoda cookies, filtry menu                                                                  |
-| E2E (Playwright)                                         | 10 scenariuszy ze specyfikacji + axe (zero naruszeń `serious`/`critical`) + SEO                                               |
+| Warstwa                                                  | Testy                                                                                                                        |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Domena (`pricing`, `vouchers`, `orders`, `reservations`) | 100% pokrycia linii i gałęzi; wszystkie ścieżki wyceny, zaokrąglenia napiwków, progi dowozu                                  |
+| `shared/time`                                            | godziny, wyjątki świąteczne, sloty, **zmiana czasu w marcu i październiku**, północ                                          |
+| API (integracyjne, prawdziwy Postgres)                   | 62 testy: webhooki z podpisem Stripe, ponowne dostarczenie zdarzenia, **wyścig dwóch zamówień na jeden voucher**, role, CSRF |
+| Angular                                                  | komponenty: dialog opcji, koszyk, zgoda cookies, filtry menu                                                                 |
+| E2E (Playwright)                                         | 10 scenariuszy ze specyfikacji + axe (zero naruszeń `serious`/`critical`) + SEO                                              |
 
 Kwoty zawsze w **groszach jako integer**, czas w UTC z logiką w `Europe/Warsaw`, status płatności **wyłącznie z webhooka**, idempotencja zamówień i zdarzeń Stripe.
 

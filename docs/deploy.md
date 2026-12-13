@@ -18,20 +18,26 @@ docker compose -f docker-compose.prod.yml up -d --build
 
 Przed `web` postaw reverse proxy z TLS (Caddy / Traefik w Coolify). Publicznie wystawiasz **tylko** `web` (4000) i — jeśli redakcja ma pracować zdalnie — `cms` (1337, najlepiej pod osobną subdomeną). API jest dostępne wyłącznie przez proxy `web` (`/api`), dzięki czemu ciasteczka sesji są first-party i nie potrzeba CORS.
 
-## Render.com
+## Render.com (plan darmowy)
 
-Plik [`render.yaml`](../render.yaml) (Blueprint) opisuje całość: `korzen-web` (publiczny), `korzen-api` (usługa prywatna) i bazę `korzen-db`, wszystko we Frankfurcie.
+Plik [`render.yaml`](../render.yaml) (Blueprint) tworzy jedną darmową usługę `korzen` i darmową bazę `korzen-db` we Frankfurcie. Strona i API działają w jednym kontenerze (`docker/all-in-one.Dockerfile`), bo darmowe usługi nie przyjmują ruchu z sieci prywatnej.
 
 1. W panelu Rendera: _New → Blueprint_ → wskaż to repozytorium i gałąź `main`.
-2. Sprawdź listę usług i koszt, zatwierdź _Apply_. Sekrety Render wygeneruje sam.
-3. API przy pierwszym starcie wykona migracje i wypełni pustą bazę danymi demo. Strona działa pod adresem usługi `korzen-web`.
+2. Sprawdź, że obie pozycje mają plan _Free_, i zatwierdź _Apply_. Sekrety Render wygeneruje sam.
+3. Pierwszy start wykonuje migracje i wypełnia bazę danymi demo. Strona działa pod adresem usługi `korzen`.
 
-Koszt (grudzień 2026): ok. **20 USD/mies.** (dwie usługi po 7 USD + baza 6 USD). Plan darmowy nie wystarczy: darmowe usługi nie przyjmują ruchu z sieci prywatnej, a darmowa baza wygasa po 30 dniach.
+Ograniczenia planu darmowego:
 
-- **Każdy push na `main` uruchamia deploy.** Aby czekać na zielone CI, dodaj obu usługom `autoDeployTrigger: checksPass`.
-- **Własna domena:** podepnij ją do `korzen-web`, a w `render.yaml` zastąp `fromService` przy `PUBLIC_WEB_URL` (w obu usługach) wartością `value: https://twoja-domena`. SSR odpowiada tylko na host z `PUBLIC_WEB_URL`; kilka domen podaj po przecinku w `NG_ALLOWED_HOSTS`.
-- **Stripe:** dodaj w panelu `STRIPE_SECRET_KEY` i podmień `STRIPE_WEBHOOK_SECRET` w `korzen-api` (patrz niżej). Bez klucza działa `STRIPE_FAKE`.
-- **CMS:** Blueprint go nie obejmuje, API korzysta z wbudowanego seeda treści. Strapi wymagałby osobnej usługi z dyskiem na pliki i drugiej bazy.
+- **Usypianie:** po 15 minutach bez ruchu usługa zasypia, a pierwsze wejście czeka ok. minuty. Gdy reset demo z 04:00 przepadnie, wykona się przy najbliższym starcie (jeśli od ostatniego minęły 24 h).
+- **Baza wygasa po 30 dniach** (potem 14 dni na przejście na plan płatny, po czym Render ją usuwa). Aby zacząć od nowa: usuń `korzen-db` w panelu, uruchom _Manual Sync_ w Blueprincie i zrestartuj usługę. Dane demo odtworzą się same. W workspace może być tylko jedna darmowa baza.
+- **750 godzin miesięcznie** na wszystkie darmowe usługi w workspace.
+
+Konfiguracja:
+
+- **Każdy push na `main` uruchamia deploy** (poza zmianami w samej dokumentacji). Aby czekać na zielone CI, dodaj `autoDeployTrigger: checksPass`.
+- **Własna domena:** podepnij ją do usługi, a w `render.yaml` zastąp `fromService` przy `PUBLIC_WEB_URL` wartością `value: https://twoja-domena`. SSR odpowiada tylko na host z `PUBLIC_WEB_URL`; kilka domen podaj po przecinku w `NG_ALLOWED_HOSTS`.
+- **Stripe:** dodaj w panelu `STRIPE_SECRET_KEY` i podmień `STRIPE_WEBHOOK_SECRET` (patrz niżej). Bez klucza działa `STRIPE_FAKE`.
+- **CMS:** Blueprint go nie obejmuje, API korzysta z wbudowanego seeda treści.
 
 ## Sekrety (`.env`)
 

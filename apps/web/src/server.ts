@@ -8,10 +8,9 @@ import express from 'express';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 import { isIP } from 'node:net';
 import { join } from 'node:path';
-import { apiOrigin } from './api-origin';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
-const API = apiOrigin(process.env['API_INTERNAL_URL']);
+const API = process.env['API_INTERNAL_URL'] ?? 'http://localhost:3000';
 const SITE = process.env['PUBLIC_WEB_URL'] || 'https://korzen.example';
 
 const app = express();

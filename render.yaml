@@ -1,46 +1,24 @@
-# Render Blueprint — https://render.com/docs/blueprint-spec
+# Render Blueprint (free plan) — https://render.com/docs/blueprint-spec
 # Dashboard → New → Blueprint → this repository. Guide: docs/deploy.md.
 #
-# The API is a private service (reachable only through the web proxy), which needs a paid plan:
-# free services cannot receive private network traffic.
+# Web and API share one service: free services cannot receive private network traffic, so a separate
+# private API would need a paid plan.
 
 services:
   - type: web
-    name: korzen-web
+    name: korzen
     runtime: docker
-    dockerfilePath: ./docker/web.Dockerfile
+    dockerfilePath: ./docker/all-in-one.Dockerfile
     region: frankfurt
-    plan: 0.5c-512mb
+    plan: free
     healthCheckPath: /robots.txt
+    buildFilter:
+      ignoredPaths:
+        - docs/**
+        - '*.md'
     envVars:
       - key: PORT
         value: '4000'
-      - key: API_INTERNAL_URL
-        fromService:
-          type: pserv
-          name: korzen-api
-          property: hostport
-      - key: PUBLIC_WEB_URL
-        fromService:
-          type: web
-          name: korzen-web
-          envVarKey: RENDER_EXTERNAL_URL
-      # Render's edge is Cloudflare, which sets this header to the visitor's address.
-      - key: CLIENT_IP_HEADER
-        value: cf-connecting-ip
-
-  - type: pserv
-    name: korzen-api
-    runtime: docker
-    dockerfilePath: ./docker/api.Dockerfile
-    region: frankfurt
-    plan: 0.5c-512mb
-    numInstances: 1 # SSE and the event bus live in memory
-    envVars:
-      - key: PORT # what `hostport` above resolves to
-        value: '3000'
-      - key: API_PORT
-        value: '3000'
       - key: DATABASE_URL
         fromDatabase:
           name: korzen-db
@@ -48,8 +26,11 @@ services:
       - key: PUBLIC_WEB_URL
         fromService:
           type: web
-          name: korzen-web
+          name: korzen
           envVarKey: RENDER_EXTERNAL_URL
+      # Render's edge is Cloudflare, which sets this header to the visitor's address.
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
       - key: DEMO_MODE
         value: 'true'
       - key: DEMO_AUTO_KITCHEN
@@ -72,6 +53,6 @@ databases:
     databaseName: korzen
     user: korzen
     region: frankfurt
-    plan: 0.1c-256mb
+    plan: free # expires 30 days after creation, see docs/deploy.md
     postgresMajorVersion: '16'
     ipAllowList: [] # internal connections only

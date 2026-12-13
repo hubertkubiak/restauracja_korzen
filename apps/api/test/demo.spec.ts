@@ -3,7 +3,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { createTestApp, resetDb } from './helpers';
 import type { FakeGateway } from '../src/payments/fake-gateway';
 import { runAutoKitchen } from '../src/demo/auto-kitchen';
-import { resetDemo } from '../src/demo/seed-data';
+import { isDemoResetDue, resetDemo } from '../src/demo/seed-data';
 import { runLocked } from '../src/jobs/scheduler';
 import { alertUnacceptedOrders } from '../src/jobs/jobs';
 
@@ -82,6 +82,14 @@ describe('jobs', () => {
     expect(await ctx.db.staffUser.count()).toBe(4);
     const check = await http().post('/api/v1/vouchers/check').send({ code: 'KORZ-TEST-AAAA' });
     expect(check.body.balance).toBe(20000);
+  });
+
+  it('is due on an empty database and again 24 h after the last reset', async () => {
+    expect(await isDemoResetDue(ctx)).toBe(true);
+    await resetDemo(ctx);
+    expect(await isDemoResetDue(ctx)).toBe(false);
+    clock.advance(25 * 3600_000);
+    expect(await isDemoResetDue(ctx)).toBe(true);
   });
 
   it('runs a job only once when called concurrently (advisory lock)', async () => {
