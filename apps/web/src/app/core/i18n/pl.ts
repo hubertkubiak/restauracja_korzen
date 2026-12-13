@@ -21,10 +21,12 @@ export const pl = {
     termsLink: 'regulamin',
     privacy: 'Polityka prywatności',
     cookies: 'Cookies',
+    siteName: 'Korzeń — kuchnia roślinna',
     demoSuffix: '(demo)',
   },
   nav: {
     label: 'Główna nawigacja',
+    home: 'Korzeń — strona główna',
     menu: 'Menu',
     order: 'Zamów online',
     reserve: 'Rezerwacja',

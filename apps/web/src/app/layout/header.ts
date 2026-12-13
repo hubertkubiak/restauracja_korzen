@@ -11,7 +11,7 @@ import { LangService } from '../core/i18n/i18n';
   template: `
     <header class="header">
       <div class="container bar">
-        <a [routerLink]="lang.link('/')" class="brand" aria-label="Korzeń — strona główna"
+        <a [routerLink]="lang.link('/')" class="brand" [attr.aria-label]="'nav.home' | transloco"
           ><k-logo
         /></a>
         <button

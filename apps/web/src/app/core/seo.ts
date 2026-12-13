@@ -23,8 +23,8 @@ export class Seo {
   private readonly lang = inject(LangService);
 
   set(input: SeoInput): void {
-    const demo = this.lang.lang() === 'en' ? '(demo)' : '(demo)';
-    const full = `${input.title} · Korzeń — kuchnia roślinna ${demo}`;
+    const demo = this.lang.t('common.demoSuffix');
+    const full = `${input.title} · ${this.lang.t('common.siteName')} ${demo}`;
     const description = `${input.description ?? this.lang.t('home.lead')} ${demo}`;
     this.title.setTitle(full);
     this.meta.updateTag({ name: 'description', content: description });

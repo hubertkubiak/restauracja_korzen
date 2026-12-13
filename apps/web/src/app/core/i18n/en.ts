@@ -22,10 +22,12 @@ export const en: Dict = {
     termsLink: 'terms',
     privacy: 'Privacy policy',
     cookies: 'Cookies',
+    siteName: 'Korzeń — plant-based kitchen',
     demoSuffix: '(demo)',
   },
   nav: {
     label: 'Main navigation',
+    home: 'Korzeń — home page',
     menu: 'Menu',
     order: 'Order online',
     reserve: 'Book a table',
