@@ -135,7 +135,7 @@ Przydatne komendy: `pnpm lint` · `pnpm test` · `pnpm build` · `pnpm --filter 
 
 ## Demo
 
-Publiczna instancja: _link wkrótce_ · Autor: `{{AUTHOR_NAME}}` — `{{AUTHOR_URL}}`
+Publiczna instancja: [korzen.onrender.com](https://korzen.onrender.com/) (darmowy plan Render: po dłuższej przerwie pierwsze wejście trwa ok. minuty) · Autor: [Hubert Kubiak](https://github.com/hubertkubiak)
 
 ---
 
